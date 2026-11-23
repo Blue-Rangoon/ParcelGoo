@@ -1,0 +1,16 @@
+Shipping Mode,Order Region,Market,Category Name,Customer Segment,Type,Order Country,Days for shipment (scheduled),Order Item Quantity,Product Price,Order Item Discount Rate,order date (DateOrders)
+Standard Class,Southeast Asia,Pacific Asia,Sporting Goods,Consumer,DEBIT,Indonesia,4,1,327.75,0.039999999,1/31/2018 22:56
+Standard Class,South Asia,Pacific Asia,Sporting Goods,Consumer,TRANSFER,India,4,1,327.75,0.050000001,1/13/2018 12:27
+Standard Class,South Asia,Pacific Asia,Sporting Goods,Consumer,CASH,India,4,1,327.75,0.059999999,1/13/2018 12:06
+Standard Class,Oceania,Pacific Asia,Sporting Goods,Home Office,DEBIT,Australia,4,1,327.75,0.07,1/13/2018 11:45
+Standard Class,Oceania,Pacific Asia,Sporting Goods,Corporate,PAYMENT,Australia,4,1,327.75,0.090000004,1/13/2018 11:24
+Standard Class,Oceania,Pacific Asia,Sporting Goods,Consumer,TRANSFER,Australia,4,1,327.75,0.100000001,1/13/2018 11:03
+First Class,Eastern Asia,Pacific Asia,Sporting Goods,Home Office,DEBIT,China,1,1,327.75,0.119999997,1/13/2018 10:42
+First Class,Eastern Asia,Pacific Asia,Sporting Goods,Corporate,TRANSFER,China,1,1,327.75,0.129999995,1/13/2018 10:21
+Second Class,Eastern Asia,Pacific Asia,Sporting Goods,Corporate,CASH,China,2,1,327.75,0.150000006,1/13/2018 10:00
+First Class,Eastern Asia,Pacific Asia,Sporting Goods,Corporate,CASH,China,1,1,327.75,0.159999996,1/13/2018 9:39
+Second Class,Eastern Asia,Pacific Asia,Sporting Goods,Corporate,TRANSFER,Japón,2,1,327.75,0.170000002,1/13/2018 9:18
+Second Class,Southeast Asia,Pacific Asia,Sporting Goods,Consumer,TRANSFER,Indonesia,2,1,327.75,0.180000007,1/13/2018 8:57
+Second Class,Southeast Asia,Pacific Asia,Sporting Goods,Corporate,TRANSFER,Indonesia,2,1,327.75,0.200000003,1/13/2018 8:36
+First Class,South Asia,Pacific Asia,Sporting Goods,Corporate,DEBIT,India,1,1,327.75,0.25,1/13/2018 8:15
+First Class,South Asia,Pacific Asia,Sporting Goods,Corporate,TRANSFER,India,1,1,327.75,0.0,1/13/2018 7:54

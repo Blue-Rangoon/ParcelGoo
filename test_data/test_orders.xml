@@ -1,0 +1,213 @@
+<?xml version='1.0' encoding='utf-8'?>
+<data>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>Southeast Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Consumer</customer_segment>
+    <payment_type>DEBIT</payment_type>
+    <order_country>Indonesia</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.039999999</discount_rate>
+    <order_date>1/31/2018 22:56</order_date>
+  </row>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>South Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Consumer</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>India</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.050000001</discount_rate>
+    <order_date>1/13/2018 12:27</order_date>
+  </row>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>South Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Consumer</customer_segment>
+    <payment_type>CASH</payment_type>
+    <order_country>India</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.059999999</discount_rate>
+    <order_date>1/13/2018 12:06</order_date>
+  </row>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>Oceania</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Home Office</customer_segment>
+    <payment_type>DEBIT</payment_type>
+    <order_country>Australia</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.07</discount_rate>
+    <order_date>1/13/2018 11:45</order_date>
+  </row>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>Oceania</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>PAYMENT</payment_type>
+    <order_country>Australia</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.090000004</discount_rate>
+    <order_date>1/13/2018 11:24</order_date>
+  </row>
+  <row>
+    <shipping_mode>Standard Class</shipping_mode>
+    <order_region>Oceania</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Consumer</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>Australia</order_country>
+    <days_scheduled>4</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.100000001</discount_rate>
+    <order_date>1/13/2018 11:03</order_date>
+  </row>
+  <row>
+    <shipping_mode>First Class</shipping_mode>
+    <order_region>Eastern Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Home Office</customer_segment>
+    <payment_type>DEBIT</payment_type>
+    <order_country>China</order_country>
+    <days_scheduled>1</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.119999997</discount_rate>
+    <order_date>1/13/2018 10:42</order_date>
+  </row>
+  <row>
+    <shipping_mode>First Class</shipping_mode>
+    <order_region>Eastern Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>China</order_country>
+    <days_scheduled>1</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.129999995</discount_rate>
+    <order_date>1/13/2018 10:21</order_date>
+  </row>
+  <row>
+    <shipping_mode>Second Class</shipping_mode>
+    <order_region>Eastern Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>CASH</payment_type>
+    <order_country>China</order_country>
+    <days_scheduled>2</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.150000006</discount_rate>
+    <order_date>1/13/2018 10:00</order_date>
+  </row>
+  <row>
+    <shipping_mode>First Class</shipping_mode>
+    <order_region>Eastern Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>CASH</payment_type>
+    <order_country>China</order_country>
+    <days_scheduled>1</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.159999996</discount_rate>
+    <order_date>1/13/2018 9:39</order_date>
+  </row>
+  <row>
+    <shipping_mode>Second Class</shipping_mode>
+    <order_region>Eastern Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>Japón</order_country>
+    <days_scheduled>2</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.170000002</discount_rate>
+    <order_date>1/13/2018 9:18</order_date>
+  </row>
+  <row>
+    <shipping_mode>Second Class</shipping_mode>
+    <order_region>Southeast Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Consumer</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>Indonesia</order_country>
+    <days_scheduled>2</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.180000007</discount_rate>
+    <order_date>1/13/2018 8:57</order_date>
+  </row>
+  <row>
+    <shipping_mode>Second Class</shipping_mode>
+    <order_region>Southeast Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>Indonesia</order_country>
+    <days_scheduled>2</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.200000003</discount_rate>
+    <order_date>1/13/2018 8:36</order_date>
+  </row>
+  <row>
+    <shipping_mode>First Class</shipping_mode>
+    <order_region>South Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>DEBIT</payment_type>
+    <order_country>India</order_country>
+    <days_scheduled>1</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.25</discount_rate>
+    <order_date>1/13/2018 8:15</order_date>
+  </row>
+  <row>
+    <shipping_mode>First Class</shipping_mode>
+    <order_region>South Asia</order_region>
+    <market>Pacific Asia</market>
+    <category_name>Sporting Goods</category_name>
+    <customer_segment>Corporate</customer_segment>
+    <payment_type>TRANSFER</payment_type>
+    <order_country>India</order_country>
+    <days_scheduled>1</days_scheduled>
+    <quantity>1</quantity>
+    <product_price>327.75</product_price>
+    <discount_rate>0.0</discount_rate>
+    <order_date>1/13/2018 7:54</order_date>
+  </row>
+</data>
