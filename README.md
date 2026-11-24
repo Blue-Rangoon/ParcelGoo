@@ -51,68 +51,57 @@ You can attach and test any of these files directly via the **Batch upload** sec
 
 ## Project Structure
 
-```
-ParcelGo/
-├── DataCoSupplyChainDataset.csv   # Full training data (~63k orders)
-├── train_model.py                 # Multi-format training pipeline (CSV/Excel/XML)
-├── app.py                         # FastAPI backend with lifespan warmup & win-win logic
-├── static/                        # Frontend UI (HTML5, CSS3, Modern JavaScript)
-│   ├── index.html
-│   ├── style.css
-│   └── app.js
-├── models/                        # Serialized model & evaluation metadata
-│   ├── delay_model.joblib
-│   └── model_meta.json
-├── test_data/                     # Sample CSV, Excel, XML training & test files
-│   ├── sample_train.xlsx
-│   ├── sample_train.xml
-│   ├── test_orders.csv
-│   ├── test_orders.xlsx
-│   └── test_orders.xml
-├── test_parcelgo.py               # Comprehensive 10-point test suite
-└── requirements.txt               # Dependencies
-```
-
----
-
-## Project Structure
-
-ParcelGo/
-│
-├── frontend/                       # NEW React + Vite frontend
-│   ├── public/
-│   │   └── favicon.png             # Your own favicon
-│   │
-│   ├── src/
+```bash
+├── frontend
+│   ├── public
+│   │   └── favicon.png
+│   ├── src
+│   │   ├── components
+│   │   │   ├── BrandLogo.tsx
+│   │   │   ├── ChartCanvas.tsx
+│   │   │   └── SocialIcons.tsx
+│   │   ├── context
+│   │   │   └── ThemeContext.tsx
+│   │   ├── pages
+│   │   │   ├── dashboard
+│   │   │   │   ├── BatchSection.tsx
+│   │   │   │   ├── InsightsSection.tsx
+│   │   │   │   ├── ModelPerformanceSection.tsx
+│   │   │   │   ├── OverviewSection.tsx
+│   │   │   │   └── PredictionSection.tsx
+│   │   │   ├── AuthPages.tsx
+│   │   │   ├── DashboardPage.tsx
+│   │   │   └── LandingPage.tsx
+│   │   ├── services
+│   │   │   ├── api.ts
+│   │   │   └── auth.ts
+│   │   ├── utils
+│   │   │   └── cn.ts
 │   │   ├── App.tsx
 │   │   ├── index.css
-│   │   ├── main.tsx
-│   │   ├── components/
-│   │   ├── context/
-│   │   ├── pages/
-│   │   ├── services/
-│   │   └── utils/
-│   │
+│   │   └── main.tsx
 │   ├── index.html
-│   ├── package.json
 │   ├── package-lock.json
+│   ├── package.json
 │   ├── tsconfig.json
 │   └── vite.config.ts
-│
-├── models/
+├── models
 │   ├── delay_model.joblib
 │   └── model_meta.json
-│
-├── test_data/
-├── app.py
-├── train_model.py
-├── test_parcelgo.py
-├── requirements.txt
-├── DataCoSupplyChainDataset.csv
-├── DescriptionDataCo.csv
-├── tokenized_access_logs.csv
+├── test_data
+│   ├── sample_train.xml
+│   ├── test_orders.csv
+│   └── test_orders.xml
 ├── .gitignore
-└── README.md
+├── DataCoSupplyChainDataset.csv
+├── DescriptionDataCoSupplyChain.csv
+├── LICENSE
+├── README.md
+├── app.py
+├── requirements.txt
+├── test_parcelgo.py
+├── tokenized_access_logs.csv
+└── train_model.py
+```
 
-
-> https://01a20e5f-510b-741b-bba2-d2e8bebd08cb.arena.site/ (NEW FRONTEND)
+> View Frontend: https://01a20e5f-510b-741b-bba2-d2e8bebd08cb.arena.site/
