@@ -1,0 +1,26 @@
+{
+  "accuracy": 0.7199,
+  "roc_auc": 0.7769,
+  "brier_score": 0.1787,
+  "train_size": 50317,
+  "test_size": 12580,
+  "overall_late_rate": 0.5731,
+  "n_orders": 62897,
+  "features": [
+    "Shipping Mode",
+    "Order Region",
+    "Market",
+    "Category Name",
+    "Customer Segment",
+    "Type",
+    "Order Country",
+    "Days for shipment (scheduled)",
+    "Order Item Quantity",
+    "Product Price",
+    "Order Item Discount Rate",
+    "order_month",
+    "order_dow",
+    "order_hour"
+  ],
+  "note": "Leak-free: excluded real shipping days, delivery status, shipping date"
+}
