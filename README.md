@@ -72,3 +72,47 @@ ParcelGo/
 ├── test_parcelgo.py               # Comprehensive 10-point test suite
 └── requirements.txt               # Dependencies
 ```
+
+---
+
+## Project Structure
+
+ParcelGo/
+│
+├── frontend/                       # NEW React + Vite frontend
+│   ├── public/
+│   │   └── favicon.png             # Your own favicon
+│   │
+│   ├── src/
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   ├── main.tsx
+│   │   ├── components/
+│   │   ├── context/
+│   │   ├── pages/
+│   │   ├── services/
+│   │   └── utils/
+│   │
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.json
+│   └── vite.config.ts
+│
+├── models/
+│   ├── delay_model.joblib
+│   └── model_meta.json
+│
+├── test_data/
+├── app.py
+├── train_model.py
+├── test_parcelgo.py
+├── requirements.txt
+├── DataCoSupplyChainDataset.csv
+├── DescriptionDataCo.csv
+├── tokenized_access_logs.csv
+├── .gitignore
+└── README.md
+
+
+> https://01a20e5f-510b-741b-bba2-d2e8bebd08cb.arena.site/ (NEW FRONTEND)
