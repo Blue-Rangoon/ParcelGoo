@@ -370,7 +370,35 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
                   Know the Risk.
                   <br />
                   Deliver with{' '}
-                  <span style={{ color: 'var(--brand-blue-accent)' }}>Confidence.</span>
+                  <span
+                    className="relative inline-block"
+                    style={{ color: 'var(--brand-blue-accent)' }}
+                  >
+                    Confidence.
+                    <svg
+                      aria-hidden="true"
+                      viewBox="0 0 300 20"
+                      preserveAspectRatio="none"
+                      className="absolute left-[-2px] bottom-[-10px] w-[calc(100%+8px)] h-[12px] pointer-events-none"
+                    >
+                      <path
+                        d="M4 12 C72 7 126 5 180 7 C226 8 266 12 296 18"
+                        fill="none"
+                        stroke="#C4F013"
+                        strokeWidth="6"
+                        strokeLinecap="round"
+                        opacity="0.96"
+                      />
+                      <path
+                        d="M8 15 C68 11 112 9 168 10 C216 10 254 14 292 18"
+                        fill="none"
+                        stroke="#C4F013"
+                        strokeWidth="2.4"
+                        strokeLinecap="round"
+                        opacity="0.72"
+                      />
+                    </svg>
+                  </span>
                 </h1>
 
                 <p

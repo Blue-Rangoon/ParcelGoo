@@ -104,4 +104,4 @@ You can attach and test any of these files directly via the **Batch upload** sec
 └── train_model.py
 ```
 
-> View Frontend: https://01a20e5f-510b-741b-bba2-d2e8bebd08cb.arena.site/
+> View Frontend: https://parcelgoo.vercel.app/
