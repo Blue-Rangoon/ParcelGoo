@@ -1,4 +1,4 @@
-# ParcelGo
+# ParcelGoo
 
 Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on supply-chain datasets, with a seller dashboard for win–win customer ETAs.
 
@@ -14,7 +14,7 @@ Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on su
 ## Setup & Execution (Windows PowerShell)
 
 ```powershell
-cd "C:\Users\Tesla Laptops\Desktop\ParcelGo"
+cd "C:\Users\Tesla Laptops\Desktop\ParcelGoo"
 
 # 1) Virtual environment & dependencies
 .\.venv\Scripts\Activate.ps1
@@ -29,7 +29,7 @@ python train_model.py --data test_data/sample_train.xlsx
 python train_model.py --data test_data/sample_train.xml
 
 # 3) Run Automated Senior QA Test Suite
-python -m unittest test_parcelgo.py -v
+python -m unittest test_ParcelGoo.py -v
 
 # 4) Launch FastAPI Backend + Web Dashboard
 uvicorn app:app --host 127.0.0.1 --port 8001
@@ -99,9 +99,9 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ├── README.md
 ├── app.py
 ├── requirements.txt
-├── test_parcelgo.py
+├── test_ParcelGoo.py
 ├── tokenized_access_logs.csv
 └── train_model.py
 ```
 
-> View Frontend: https://parcelgoo.vercel.app/
+> View Frontend: https://ParcelGooo.vercel.app/

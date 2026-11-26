@@ -1,7 +1,7 @@
 @import "tailwindcss";
 
 /* ==========================================================================
-   ParcelGo Design Tokens — Light (Default) & Carbon Ink Dark Mode
+   ParcelGoo Design Tokens — Light (Default) & Carbon Ink Dark Mode
    Color palette: #1565D8 (Blue) · #0F172A (Carbon Ink) · #C4F013 (Volt Lime)
                   #F8FAFC (Neutral Canvas) · #FFFFFF (Pure Surface)
    Approximate distribution: 60% Neutral / 30% Blue & Carbon Ink / 10% Lime
@@ -169,7 +169,7 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Architectural subtle coordinate grid matching ParcelGo visual reference */
+/* Architectural subtle coordinate grid matching ParcelGoo visual reference */
 .pg-hero-grid {
   background-image:
     linear-gradient(to right, var(--grid-line) 1px, transparent 1px),

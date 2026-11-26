@@ -1,5 +1,5 @@
 """
-ParcelGo Verification & Quality Assurance Suite
+ParcelGoo Verification & Quality Assurance Suite
 Senior Engineering Test Suite for AI & Probabilistic Statistics Engine
 
 Tests:
@@ -35,7 +35,7 @@ from app import (
 from train_model import FEATURE_COLS, TARGET, load_and_prepare
 
 
-class TestParcelGoModelAndPipeline(unittest.TestCase):
+class TestParcelGooModelAndPipeline(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.bundle = load_bundle()
@@ -91,7 +91,7 @@ class TestParcelGoModelAndPipeline(unittest.TestCase):
         self.assertEqual(get_buffer_days(0.85), 3)
 
 
-class TestParcelGoAPIEndpoints(unittest.TestCase):
+class TestParcelGooAPIEndpoints(unittest.TestCase):
     def test_04_health_endpoint(self):
         res = health()
         self.assertEqual(res["status"], "ok")

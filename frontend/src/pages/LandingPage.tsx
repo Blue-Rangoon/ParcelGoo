@@ -621,7 +621,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
                 <p className="text-[15.5px] leading-[1.7]" style={{ color: 'var(--text-secondary)' }}>
                   Shipping delays are inherently uncertain—even orders on the same route experience
                   variable fulfillment outcomes. A simple yes/no label hides how close a shipment sits
-                  to missing its promised window. ParcelGo approaches late delivery as a probability
+                  to missing its promised window. ParcelGoo approaches late delivery as a probability
                   estimation problem: learning{' '}
                   <span className="font-mono-data text-[14px]" style={{ color: 'var(--text-primary)' }}>
                     P(Late | X)
@@ -657,7 +657,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
                     }}
                   >
                     <div className="font-mono-data text-[11px] uppercase tracking-[0.06em] mb-1.5" style={{ color: 'var(--brand-blue-accent)' }}>
-                      ParcelGo Probabilistic Output
+                      ParcelGoo Probabilistic Output
                     </div>
                     <div className="font-mono-data text-[15px] font-semibold mb-1.5" style={{ color: 'var(--text-primary)' }}>
                       P(Late) = 0.77 · P(On-Time) = 0.23
@@ -1090,12 +1090,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
           </div>
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px]" style={{ color: 'var(--text-muted)' }}>
-            <span>© {new Date().getFullYear()} ParcelGo · All Rights Reserved</span>
+            <span>© {new Date().getFullYear()} ParcelGoo · All Rights Reserved</span>
             <span className="inline-flex items-center gap-2 font-mono-data text-[11px]">
               <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#1565D8' }} title="Primary Blue #1565D8" />
               <span className="w-2.5 h-2.5 rounded-[2px] border" style={{ backgroundColor: '#0F172A', borderColor: 'var(--border-strong)' }} title="Carbon Ink #0F172A" />
               <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#C4F013' }} title="Volt Lime #C4F013" />
-              <span className="ml-0.5">ParcelGo Design System</span>
+              <span className="ml-0.5">ParcelGoo Design System</span>
             </span>
           </div>
         </div>

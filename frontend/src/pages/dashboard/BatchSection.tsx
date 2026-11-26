@@ -171,7 +171,7 @@ export const BatchSection: React.FC<BatchSectionProps> = ({ apiBaseUrl, onOpenAp
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'parcelgo_sample_template.csv';
+    a.download = 'ParcelGoo_sample_template.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -183,7 +183,7 @@ export const BatchSection: React.FC<BatchSectionProps> = ({ apiBaseUrl, onOpenAp
     const url = URL.createObjectURL(batchResult.download_blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = batchResult.download_filename || 'parcelgo_batch_results.csv';
+    a.download = batchResult.download_filename || 'ParcelGoo_batch_results.csv';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -428,7 +428,7 @@ export const BatchSection: React.FC<BatchSectionProps> = ({ apiBaseUrl, onOpenAp
               </div>
               <p className="text-[13px] leading-[1.55]">{uploadError}</p>
               <p className="text-[12px] opacity-90">
-                ParcelGo never fabricates batch results when the backend does not respond. Start your
+                ParcelGoo never fabricates batch results when the backend does not respond. Start your
                 FastAPI server or verify the endpoint URL below.
               </p>
               <div className="pt-1">

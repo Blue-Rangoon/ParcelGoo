@@ -13,10 +13,10 @@ const ROUTE_TO_PATH: Record<AppRoute, string> = {
 };
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
-  landing: 'ParcelGo — Probabilistic Delivery Risk & Seller Analytics',
-  login: 'Login — ParcelGo',
-  register: 'Create Account — ParcelGo',
-  dashboard: 'Dashboard — ParcelGo',
+  landing: 'ParcelGoo — Probabilistic Delivery Risk & Seller Analytics',
+  login: 'Login — ParcelGoo',
+  register: 'Create Account — ParcelGoo',
+  dashboard: 'Dashboard — ParcelGoo',
 };
 
 /**
@@ -64,7 +64,7 @@ function resolveInitialRoute(): AppRoute {
   return parsed;
 }
 
-function ParcelGoApp() {
+function ParcelGooApp() {
   const [user, setUser] = useState<AuthUser | null>(() => getActiveSession());
   const [route, setRoute] = useState<AppRoute>(resolveInitialRoute);
 
@@ -146,7 +146,7 @@ function ParcelGoApp() {
 export function App() {
   return (
     <ThemeProvider>
-      <ParcelGoApp />
+      <ParcelGooApp />
     </ThemeProvider>
   );
 }

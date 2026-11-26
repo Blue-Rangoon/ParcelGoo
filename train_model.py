@@ -179,7 +179,7 @@ def build_pipeline() -> Pipeline:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Train ParcelGo delay model on CSV, Excel, or XML dataset")
+    parser = argparse.ArgumentParser(description="Train ParcelGoo delay model on CSV, Excel, or XML dataset")
     parser.add_argument(
         "--data",
         "-d",

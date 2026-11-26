@@ -9,7 +9,7 @@ interface ThemeContextValue {
   toggleTheme: () => void;
 }
 
-const STORAGE_KEY = 'parcelgo-theme';
+const STORAGE_KEY = 'ParcelGoo-theme';
 
 const ThemeContext = createContext<ThemeContextValue | null>(null);
 

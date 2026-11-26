@@ -1,5 +1,5 @@
 """
-ParcelGo API + static dashboard.
+ParcelGoo API + static dashboard.
 Predicts P(late delivery) from order-time features only.
 """
 
@@ -48,7 +48,7 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="ParcelGo",
+    title="ParcelGoo",
     description="Probabilistic e-commerce delivery delay prediction",
     version="1.0.0",
     lifespan=lifespan,

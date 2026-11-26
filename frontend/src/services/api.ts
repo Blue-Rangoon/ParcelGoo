@@ -1,5 +1,5 @@
 /**
- * ParcelGo Backend Integration Layer (FastAPI) & Verified Demonstration Reference Data
+ * ParcelGoo Backend Integration Layer (FastAPI) & Verified Demonstration Reference Data
  *
  * Default base URL: http://localhost:8000 (configurable from the Dashboard API drawer).
  * Never fabricates live predictions, upload results, or model performance scores.
@@ -8,7 +8,7 @@
  */
 
 export const DEFAULT_API_BASE_URL = 'http://localhost:8000';
-const API_URL_STORAGE_KEY = 'parcelgo-api-base-url';
+const API_URL_STORAGE_KEY = 'ParcelGoo-api-base-url';
 
 export function getApiBaseUrl(): string {
   try {
@@ -391,7 +391,7 @@ export async function requestBatchPrediction(
     const blob = await response.blob();
     const disposition = response.headers.get('content-disposition') || '';
     const match = disposition.match(/filename="?([^"]+)"?/i);
-    const filename = match ? match[1] : `parcelgo_scored_${file.name}`;
+    const filename = match ? match[1] : `ParcelGoo_scored_${file.name}`;
     return {
       total_rows: 0,
       download_blob: blob,

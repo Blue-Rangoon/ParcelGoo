@@ -93,7 +93,7 @@ const AuthShell: React.FC<AuthShellProps> = ({
               <div className="inline-flex items-center gap-2 mb-6">
                 <span className="w-2 h-2 rounded-full" style={{ backgroundColor: '#C4F013' }} />
                 <span className="font-mono-data text-[11px] uppercase tracking-[0.08em]" style={{ color: '#94A3B8' }}>
-                  ParcelGo Workspace
+                  ParcelGoo Workspace
                 </span>
               </div>
 
@@ -281,7 +281,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onAuthSuccess 
   return (
     <AuthShell
       onNavigate={onNavigate}
-      title="Log in to ParcelGo"
+      title="Log in to ParcelGoo"
       subtitle="Access your delivery-risk predictor, batch evaluator, and seller insights."
       asideHeading="Anticipate delays with calibrated historical probabilities."
       asideBody="Evaluate every shipping option quantitatively before dispatch using historical e-commerce records and interpretable model statistics."
@@ -402,7 +402,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({ onNavigate, onAuthSuccess 
           className="pg-btn pg-btn-ghost pg-btn-wrap w-full h-9 text-[12.5px] font-medium border border-dashed"
           style={{ borderColor: 'var(--border-strong)', color: 'var(--text-secondary)' }}
         >
-          Continue with Demo Account (seller@parcelgo.edu)
+          Continue with Demo Account (seller@ParcelGoo.edu)
         </button>
       </form>
 
@@ -495,9 +495,9 @@ export const CreateAccountPage: React.FC<RegisterPageProps> = ({ onNavigate, onA
     <AuthShell
       onNavigate={onNavigate}
       title="Create your account"
-      subtitle="Set up a local ParcelGo workspace to explore predictions and delivery insights."
+      subtitle="Set up a local ParcelGoo workspace to explore predictions and delivery insights."
       asideHeading="Built for transparent probability & seller analysis."
-      asideBody="Connect straight to the ParcelGo FastAPI model to score single shipments, audit CSV/XLSX/XML order sheets, and inspect historical reliability."
+      asideBody="Connect straight to the ParcelGoo FastAPI model to score single shipments, audit CSV/XLSX/XML order sheets, and inspect historical reliability."
     >
       <form onSubmit={handleSubmit} noValidate className="space-y-4">
         {error && (

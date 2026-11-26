@@ -9,8 +9,8 @@ interface BrandLogoProps {
 }
 
 /**
- * Displays the ParcelGo logo from `/favicon.png` unaltered
- * (no filters or recoloring). Falls back cleanly to the ParcelGo
+ * Displays the ParcelGoo logo from `/favicon.png` unaltered
+ * (no filters or recoloring). Falls back cleanly to the ParcelGoo
  * brand mark if the image is unavailable.
  */
 export const BrandLogo: React.FC<BrandLogoProps> = ({
@@ -25,7 +25,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       {!imageMissing ? (
         <img
           src="/favicon.png"
-          alt="ParcelGo logo"
+          alt="ParcelGoo logo"
           className={
             size === 'sm'
               ? 'h-15 w-auto max-w-[350px] object-contain'
@@ -87,7 +87,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
         type="button"
         onClick={onClick}
         className="inline-flex items-center bg-transparent border-0 p-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-[var(--border-focus)] focus-visible:outline-offset-4 rounded"
-        aria-label="ParcelGo Home"
+        aria-label="ParcelGoo Home"
       >
         {inner}
       </button>

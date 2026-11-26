@@ -1,5 +1,5 @@
 /**
- * Client-side demonstration authentication for the ParcelGo university project.
+ * Client-side demonstration authentication for the ParcelGoo university project.
  * Passwords are NEVER stored in plaintext: each password is salted with
  * 16 cryptographically random bytes and hashed using Web Crypto PBKDF2-SHA256
  * (100,000 iterations).
@@ -21,8 +21,8 @@ interface StoredAccount extends AuthUser {
   iterations: number;
 }
 
-const ACCOUNTS_KEY = 'parcelgo-demo-accounts-v1';
-const SESSION_KEY = 'parcelgo-demo-session-v1';
+const ACCOUNTS_KEY = 'ParcelGoo-demo-accounts-v1';
+const SESSION_KEY = 'ParcelGoo-demo-session-v1';
 const PBKDF2_ITERATIONS = 100_000;
 
 function bytesToHex(bytes: Uint8Array): string {
@@ -214,7 +214,7 @@ export async function loginUser(
  * Allows visitors evaluating the interface to enter the demo dashboard using
  * a standard salted demo account created dynamically via Web Crypto.
  */
-export const DEMO_EMAIL = 'seller@parcelgo.edu';
+export const DEMO_EMAIL = 'seller@ParcelGoo.edu';
 export const DEMO_NAME = 'Demo Seller (Course Review)';
 
 export async function ensureDemoUserLogin(): Promise<AuthUser> {
@@ -223,7 +223,7 @@ export async function ensureDemoUserLogin(): Promise<AuthUser> {
   if (!existing) {
     const salt = new Uint8Array(16);
     window.crypto.getRandomValues(salt);
-    const hashHex = await hashPassword('ParcelGoDemo!2026', salt);
+    const hashHex = await hashPassword('ParcelGooDemo!2026', salt);
     existing = {
       id: 'usr_demo_edu',
       name: DEMO_NAME,
