@@ -3,6 +3,7 @@ import { ThemeProvider } from './context/ThemeContext';
 import { LandingPage, type AppRoute } from './pages/LandingPage';
 import { CreateAccountPage, LoginPage } from './pages/AuthPages';
 import { DashboardPage } from './pages/DashboardPage';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { getActiveSession, logoutUser, type AuthUser } from './services/auth';
 
 const ROUTE_TO_PATH: Record<AppRoute, string> = {
@@ -10,6 +11,7 @@ const ROUTE_TO_PATH: Record<AppRoute, string> = {
   login: '/login',
   register: '/create-account',
   dashboard: '/dashboard',
+  'not-found': '/404',
 };
 
 const ROUTE_TITLES: Record<AppRoute, string> = {
@@ -17,6 +19,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
   login: 'Login — ParcelGoo',
   register: 'Create Account — ParcelGoo',
   dashboard: 'Dashboard — ParcelGoo',
+  'not-found': '404 — Page Not Found',
 };
 
 /**
@@ -25,6 +28,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
  * regardless of how the SPA is served (vite preview, dev, or FastAPI fallback).
  */
 const ROUTE_PATHS: Array<[string, AppRoute]> = [
+  ['/404', 'not-found'],
   ['/login.html', 'login'],
   ['/login', 'login'],
   ['/create-account.html', 'register'],
@@ -44,18 +48,19 @@ function normalizeSegment(raw: string): string {
 
 function parseRouteFromLocation(): AppRoute {
   const path = normalizeSegment(window.location.pathname);
-  if (path !== '/') {
-    for (const [p, r] of ROUTE_PATHS) {
-      if (p === path) return r;
-    }
+  for (const [p, r] of ROUTE_PATHS) {
+    if (p === path) return r;
   }
+
   const hash = normalizeSegment(window.location.hash.replace(/^#/, ''));
   if (hash !== '/') {
     for (const [p, r] of ROUTE_PATHS) {
       if (p === hash) return r;
     }
+    return 'not-found';
   }
-  return 'landing';
+
+  return path === '/' || path === '/index.html' ? 'landing' : 'not-found';
 }
 
 function resolveInitialRoute(): AppRoute {
@@ -138,6 +143,10 @@ function ParcelGooApp() {
     }
     // Direct /dashboard visit without a session falls back to login
     return <LoginPage onNavigate={navigate} onAuthSuccess={handleAuthSuccess} />;
+  }
+
+  if (route === 'not-found') {
+    return <NotFoundPage onGoHome={() => navigate('landing')} />;
   }
 
   return <LandingPage onNavigate={navigate} isSignedIn={Boolean(user)} />;

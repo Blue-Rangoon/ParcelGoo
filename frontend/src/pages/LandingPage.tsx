@@ -15,7 +15,7 @@ import { ThemeToggle } from '../context/ThemeContext';
 import { ChartCanvas } from '../components/ChartCanvas';
 import { ILLUSTRATIVE_CALIBRATION } from '../services/api';
 
-export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard';
+export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard' | 'not-found';
 
 interface LandingPageProps {
   onNavigate: (route: AppRoute) => void;
