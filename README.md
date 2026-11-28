@@ -105,3 +105,55 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ```
 
 > View Frontend: https://ParcelGooo.vercel.app/
+
+```bash
+  {
+    name: 'Sadia Shoaib',
+    role: 'Lead ML Engineer',
+    image:
+      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqY45ki02_20qZxFa4fLFz7gxY0nUUiEuNTKgFyX6k7ib_2Gek',
+    social: {
+      linkedin: 'https://linkedin.com/in/sadia-shoaib-/',
+      gmail: 'mailto:sadiashoaib985@gmail.com',
+      instagram: 'https://instagram.com/edits_by_sadia__/',
+      github: 'https://github.com/sadia-shoaib/',
+    },
+  },
+  {
+    name: 'Saad Ali Rizvi',
+    role: 'Frontend Designer',
+    image:
+      'https://images.assetsdelivery.com/compings_v2/gmast3r/gmast3r1411/gmast3r141100350.jpg',
+    social: {
+      linkedin: 'https://linkedin.com/in/saad-ali-rizvi/',
+      gmail: 'mailto:saadalirizvi2@gmail.com',
+      instagram: 'https://instagram.com/whoamisaad/',
+      github: 'https://github.com/Blue-Rangoon/',
+    },
+  },
+  {
+    name: 'Laiba Idrees',
+    role: 'Backend Engineer',
+    image:
+      'https://png.pngtree.com/png-vector/20220807/ourmid/pngtree-women-avatar-waring-hijab-png-image_6102780.png',
+    social: {
+      linkedin: 'https://linkedin.com/in/laiba-idrees-a14758319/',
+      gmail: 'mailto:laibaidrees2006@gmail.com',
+      instagram: 'https://instagram.com',
+      github: 'https://github.com/laiba7826/',
+    },
+  },
+  {
+    name: 'Syed Anas Hasan',
+    role: 'Research and Documentation',
+    image:
+      'https://thumbs.dreamstime.com/b/businessman-profile-icon-male-portrait-flat-design-vector-illustration-47075627.jpg',
+    social: {
+      linkedin: 'https://linkedin.com/in/anas19/',
+      gmail: 'mailto:sanashasan1990@gmail.com',
+      instagram: 'https://instagram.com',
+      github: 'https://github.com/24fa-035-se-cell/',
+    },
+  },
+
+```

@@ -15,7 +15,7 @@ import { ThemeToggle } from '../context/ThemeContext';
 import { ChartCanvas } from '../components/ChartCanvas';
 import { ILLUSTRATIVE_CALIBRATION } from '../services/api';
 
-export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard' | 'not-found';
+export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard' | 'team' | 'not-found';
 
 interface LandingPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -215,6 +215,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
             <a href="#statistics" className="pg-nav-link">
               Statistics
             </a>
+            <button
+              type="button"
+              onClick={() => onNavigate('team')}
+              className="pg-nav-link border-0 bg-transparent p-0 cursor-pointer"
+            >
+              Team
+            </button>
           </nav>
 
           {/* Right action group: Theme toggle placed strictly before Login and Get Started */}
@@ -288,6 +295,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
                   {link.label}
                 </a>
               ))}
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate('team');
+                }}
+                className="py-2 rounded-md text-left border-0 bg-transparent cursor-pointer"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Team
+              </button>
             </div>
             <div
               className="pt-3 border-t flex flex-col sm:flex-row gap-2.5"
@@ -1039,6 +1057,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
               <a href="#features" className="pg-footer-link">Features</a>
               <a href="#workflow" className="pg-footer-link">How It Works</a>
               <a href="#statistics" className="pg-footer-link">Statistics</a>
+              <button type="button" className="pg-footer-link" onClick={() => onNavigate('team')}>
+                Team
+              </button>
             </div>
 
             {/* Account */}

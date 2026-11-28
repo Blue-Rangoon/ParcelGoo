@@ -4,6 +4,7 @@ import { LandingPage, type AppRoute } from './pages/LandingPage';
 import { CreateAccountPage, LoginPage } from './pages/AuthPages';
 import { DashboardPage } from './pages/DashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { TeamPage } from './pages/TeamPage';
 import { getActiveSession, logoutUser, type AuthUser } from './services/auth';
 
 const ROUTE_TO_PATH: Record<AppRoute, string> = {
@@ -11,6 +12,7 @@ const ROUTE_TO_PATH: Record<AppRoute, string> = {
   login: '/login',
   register: '/create-account',
   dashboard: '/dashboard',
+  team: '/team',
   'not-found': '/404',
 };
 
@@ -19,6 +21,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
   login: 'Login — ParcelGoo',
   register: 'Create Account — ParcelGoo',
   dashboard: 'Dashboard — ParcelGoo',
+  team: 'Team — ParcelGoo',
   'not-found': '404 — Page Not Found',
 };
 
@@ -37,6 +40,7 @@ const ROUTE_PATHS: Array<[string, AppRoute]> = [
   ['/signup', 'register'],
   ['/dashboard.html', 'dashboard'],
   ['/dashboard', 'dashboard'],
+  ['/team', 'team'],
 ];
 
 function normalizeSegment(raw: string): string {
@@ -143,6 +147,10 @@ function ParcelGooApp() {
     }
     // Direct /dashboard visit without a session falls back to login
     return <LoginPage onNavigate={navigate} onAuthSuccess={handleAuthSuccess} />;
+  }
+
+  if (route === 'team') {
+    return <TeamPage onNavigate={navigate} isSignedIn={Boolean(user)} />;
   }
 
   if (route === 'not-found') {
