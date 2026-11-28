@@ -1,0 +1,141 @@
+.not-found-page {
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #1565d8;
+  color: #fff;
+}
+
+.not-found-content {
+  width: min(100% - 3rem, 1120px);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(2rem, 7vw, 6rem);
+  padding: clamp(3rem, 8vh, 6rem) 0;
+}
+
+.not-found-copy {
+  max-width: 480px;
+  justify-self: center;
+}
+
+.not-found-code {
+  margin: 0 0 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.not-found-copy h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 8vw, 6rem);
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  line-height: 1.05;
+}
+
+.not-found-message {
+  margin: 18px 0 30px;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.not-found-home {
+  min-height: 54px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 28px;
+  border: 0;
+  border-radius: 999px;
+  background: #0f172a;
+  color: #fff;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.not-found-home:hover {
+  background: #1e293b;
+  transform: translateY(-2px);
+}
+
+.not-found-home:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+}
+
+.not-found-illustration {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.not-found-illustration img {
+  display: block;
+  width: min(100%, 460px);
+  height: auto;
+  filter: drop-shadow(0 22px 22px rgba(15, 23, 42, 0.2));
+  animation: not-found-float 3.8s ease-in-out infinite;
+}
+
+@keyframes not-found-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-18px);
+  }
+}
+
+@media (max-width: 700px) {
+  .not-found-content {
+    width: min(100% - 2.5rem, 480px);
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 1.5rem;
+    padding: 3rem 0;
+  }
+
+  .not-found-copy {
+    width: 100%;
+    text-align: center;
+  }
+
+  .not-found-copy h1 {
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .not-found-message {
+    margin: 14px 0 24px;
+  }
+
+  .not-found-desktop-break {
+    display: none;
+  }
+
+  .not-found-illustration img {
+    width: min(60vw, 280px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .not-found-illustration img {
+    animation: none;
+  }
+
+  .not-found-home {
+    transition: none;
+  }
+}
