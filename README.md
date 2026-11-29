@@ -106,54 +106,88 @@ You can attach and test any of these files directly via the **Batch upload** sec
 
 > View Frontend: https://ParcelGooo.vercel.app/
 
-```bash
-  {
-    name: 'Sadia Shoaib',
-    role: 'Lead ML Engineer',
-    image:
-      'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTqY45ki02_20qZxFa4fLFz7gxY0nUUiEuNTKgFyX6k7ib_2Gek',
-    social: {
-      linkedin: 'https://linkedin.com/in/sadia-shoaib-/',
-      gmail: 'mailto:sadiashoaib985@gmail.com',
-      instagram: 'https://instagram.com/edits_by_sadia__/',
-      github: 'https://github.com/sadia-shoaib/',
-    },
-  },
-  {
-    name: 'Saad Ali Rizvi',
-    role: 'Frontend Designer',
-    image:
-      'https://images.assetsdelivery.com/compings_v2/gmast3r/gmast3r1411/gmast3r141100350.jpg',
-    social: {
-      linkedin: 'https://linkedin.com/in/saad-ali-rizvi/',
-      gmail: 'mailto:saadalirizvi2@gmail.com',
-      instagram: 'https://instagram.com/whoamisaad/',
-      github: 'https://github.com/Blue-Rangoon/',
-    },
-  },
-  {
-    name: 'Laiba Idrees',
-    role: 'Backend Engineer',
-    image:
-      'https://png.pngtree.com/png-vector/20220807/ourmid/pngtree-women-avatar-waring-hijab-png-image_6102780.png',
-    social: {
-      linkedin: 'https://linkedin.com/in/laiba-idrees-a14758319/',
-      gmail: 'mailto:laibaidrees2006@gmail.com',
-      instagram: 'https://instagram.com',
-      github: 'https://github.com/laiba7826/',
-    },
-  },
-  {
-    name: 'Syed Anas Hasan',
-    role: 'Research and Documentation',
-    image:
-      'https://thumbs.dreamstime.com/b/businessman-profile-icon-male-portrait-flat-design-vector-illustration-47075627.jpg',
-    social: {
-      linkedin: 'https://linkedin.com/in/anas19/',
-      gmail: 'mailto:sanashasan1990@gmail.com',
-      instagram: 'https://instagram.com',
-      github: 'https://github.com/24fa-035-se-cell/',
-    },
-  },
+## 👥 Team
 
-```
+<div align="center">
+  
+  <!-- Row 1: 3 Members -->
+  <table align="center">
+    <tr>
+      <!-- Sadia Shoaib -->
+      <td align="center" width="220" style="border: 1px solid #30363d; border-radius: 10px; background-color: #0d1117; padding: 15px; vertical-align: top;">
+        <a href="https://github.com/Sadia-Shoaib">
+          <img src="https://github.com/Sadia-Shoaib.png" width="90" style="border-radius: 50%; border: 3px solid #58a6ff;" alt="Sadia Shoaib Avatar"/>
+          <br /><br />
+          <font size="3" color="#58a6ff"><b>Sadia Shoaib</b></font>
+        </a>
+        <br />
+        <font size="2" color="#8b949e">Lead Developer</font>
+        <br /><br />
+        <a href="https://github.com/Sadia-Shoaib">
+          <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" />
+        </a>
+        <a href="https://www.linkedin.com/in/sadia-shoaib-/">
+          <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+        </a>
+      </td>
+      <!-- Saad Ali Rizvi -->
+      <td align="center" width="220" style="border: 1px solid #30363d; border-radius: 10px; background-color: #0d1117; padding: 15px; vertical-align: top;">
+        <a href="https://github.com/Blue-Rangoon">
+          <img src="https://github.com/Blue-Rangoon.png" width="90" style="border-radius: 50%; border: 3px solid #58a6ff;" alt="Saad Ali Rizvi Avatar"/>
+          <br /><br />
+          <font size="3" color="#58a6ff"><b>Saad Ali Rizvi</b></font>
+        </a>
+        <br />
+        <font size="2" color="#8b949e">Frontend Developer</font>
+        <br /><br />
+        <a href="https://github.com/Blue-Rangoon">
+          <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" />
+        </a>
+        <a href="https://linkedin.com/saad-ali-rizvi">
+          <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+        </a>
+      </td>
+
+ 
+  </table>
+  
+  <br />
+
+  <!-- Row 2: 2 Members -->
+  <table align="center">
+            <!-- Laiba Idrees -->
+      <td align="center" width="220" style="border: 1px solid #30363d; border-radius: 10px; background-color: #0d1117; padding: 15px; vertical-align: top;">
+        <a href="https://github.com/laiba7826">
+          <img src="https://github.com/laiba7826.png" width="90" style="border-radius: 50%; border: 3px solid #58a6ff;" alt="Laiba Idrees Avatar"/>
+          <br /><br />
+          <font size="3" color="#58a6ff"><b>Laiba Idrees</b></font>
+        </a>
+        <br />
+        <font size="2" color="#8b949e">Backend Engineer</font>
+        <br /><br />
+        <a href="https://github.com/laiba7826">
+          <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" />
+        </a>
+        <a href="https://www.linkedin.com/in/laiba-idrees-a14758319">
+          <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+        </a>
+      </td>
+       <t>
+      <!-- Syed Anas Hasan -->
+      <td align="center" width="220" style="border: 1px solid #30363d; border-radius: 10px; background-color: #0d1117; padding: 15px; vertical-align: top;">
+        <a href="https://github.com/24fa-035-se-cell">
+          <img src="https://github.com/24fa-035-se-cell.png" width="90" style="border-radius: 50%; border: 3px solid #58a6ff;" alt="Syed Anas Hasan Avatar"/>
+          <br /><br />
+          <font size="3" color="#58a6ff"><b>Syed Anas Hasan</b></font>
+        </a>
+        <br />
+        <font size="2" color="#8b949e">Integration & Technical Specialist</font>
+        <br /><br />
+        <a href="https://github.com/24fa-035-se-cell">
+          <img src="https://img.shields.io/badge/GitHub-181717?style=flat-square&logo=github&logoColor=white" alt="GitHub Profile" />
+        </a>
+        <a href="https://www.linkedin.com/in/anas19/">
+          <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
+        </a>
+      </td>
+    </t>

@@ -1,4 +1,4 @@
-import { ArrowLeft, Mail } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
 import { SocialIcons } from '../components/SocialIcons';
 import { ThemeToggle } from '../context/ThemeContext';
@@ -92,6 +92,14 @@ function GitHubIcon() {
   );
 }
 
+function BootstrapMailIcon() {
+  return (
+    <svg viewBox="0 0 16 16" aria-hidden="true">
+      <path d="M0 4a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v.217l-8 4.8-8-4.8zm0 1.383V12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V5.383l-7.555 4.533a1 1 0 0 1-1.03 0z" />
+    </svg>
+  );
+}
+
 interface TeamPageProps {
   onNavigate: (route: AppRoute) => void;
   isSignedIn: boolean;
@@ -150,7 +158,7 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
                 </li>
                 <li>
                   <a href={member.social.gmail} aria-label={`Email ${member.name}`} title="Email">
-                    <Mail size={17} aria-hidden="true" />
+                    <BootstrapMailIcon />
                   </a>
                 </li>
                 <li>
