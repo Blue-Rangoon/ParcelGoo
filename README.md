@@ -4,7 +4,7 @@ Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on su
 
 ## Key Features & AI / Statistical Foundations
 
-- **Calibrated Probabilistic Engine**: Produces a true posterior delay probability $P(\text{Late} \mid \mathbf{x})$, not a naive binary label. Evaluated via Brier score calibration loss, ROC-AUC, and precision/recall.
+- **Probabilistic Engine**: Estimates $P(\text{Late} \mid \mathbf{x})$ with HistGradientBoosting and evaluates the scores using Brier score and ROC-AUC. The current model is not post-hoc calibrated.
 - **Strict Leak-Free Guarantees**: Eliminates data leakage traps common in logistics datasets (strictly excludes `Days for shipping (real)`, `Delivery Status`, and post-dispatch timestamps).
 - **Win-Win Seller & Buyer Architecture**:
   - **Sellers**: Prevents late-delivery penalties and negative ratings on platforms (Amazon, TikTok Shop, Shopify) by dynamically adjusting buffer days or flagging carrier bottlenecks.
@@ -13,32 +13,40 @@ Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on su
 
 ## Setup & Execution (Windows PowerShell)
 
+The project has no database requirement. Run the backend and Vite frontend in separate terminals.
+
+**Terminal 1 — FastAPI backend:**
+
 ```powershell
-cd "C:\Users\Tesla Laptops\Desktop\ParcelGoo"
-
-# 1) Virtual environment & dependencies
+cd "C:\Users\OCEAN TECH\OneDrive\Desktop\ParcelGo"
+py -m venv .venv                 # first run only
 .\.venv\Scripts\Activate.ps1
-pip install -r requirements.txt
+python -m pip install -r requirements.txt
 
-# 2) Model Training (Auto-detects format: CSV, Excel, or XML)
-# Option A: Full Kaggle DataCo dataset (CSV)
+# Optional: retrain the model from the included DataCo dataset
 python train_model.py
 
-# Option B: Custom Excel or XML dataset
-python train_model.py --data test_data/sample_train.xlsx
-python train_model.py --data test_data/sample_train.xml
+# Optional: run backend regression tests
+python -m unittest test_parcelgo.py -v
 
-# 3) Run Automated Senior QA Test Suite
-python -m unittest test_ParcelGoo.py -v
-
-# 4) Launch FastAPI Backend + Web Dashboard
-uvicorn app:app --host 127.0.0.1 --port 8001
+python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
 ```
 
-> **Note on Ports**: If port 8000 is occupied by a background system process, use port `8001` (e.g. `http://127.0.0.1:8001`).
+**Terminal 2 — React/Vite frontend:**
 
-- **Dashboard UI**: [http://127.0.0.1:8001](http://127.0.0.1:8001)
-- **Interactive Swagger API Docs**: [http://127.0.0.1:8001/docs](http://127.0.0.1:8001/docs)
+```powershell
+cd "C:\Users\OCEAN TECH\OneDrive\Desktop\ParcelGo\frontend"
+npm install                      # first run only
+npm run dev
+```
+
+- **Dashboard UI**: the Vite URL printed in Terminal 2 (normally `http://localhost:5173`)
+- **Interactive Swagger API docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
+- **Health check**: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
+
+The Vite origin on port 5173 is allowed by the local FastAPI CORS configuration. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`.
+
+The notebook’s descriptive statistics, conditional probability/Bayes, binomial, and Poisson calculations are adapted to the dataset’s observed order labels. Its embedded sample includes synthetic weather and distance factors that are not columns in the DataCo CSV, so those factors are not presented as real dataset results.
 
 ## Sample Test Files for Batch Upload
 
@@ -105,6 +113,8 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ```
 
 > View Frontend: https://ParcelGooo.vercel.app/
+
+---
 
 ## 👥 Team
 

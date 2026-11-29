@@ -20,9 +20,11 @@ import type { AuthUser } from '../services/auth';
 import {
   checkBackendHealth,
   DEFAULT_API_BASE_URL,
+  fetchDatasetAnalytics,
   getApiBaseUrl,
   setApiBaseUrl,
   type ApiHealthResult,
+  type DatasetAnalytics,
 } from '../services/api';
 import { OverviewSection, type DashboardTab } from './dashboard/OverviewSection';
 import { PredictionSection } from './dashboard/PredictionSection';
@@ -94,6 +96,9 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
     message: 'Not checked yet',
   });
   const [checkingHealth, setCheckingHealth] = useState(false);
+  const [analytics, setAnalytics] = useState<DatasetAnalytics | null>(null);
+  const [analyticsLoading, setAnalyticsLoading] = useState(false);
+  const [analyticsError, setAnalyticsError] = useState<string | null>(null);
 
   const profileRef = useRef<HTMLDivElement | null>(null);
 
@@ -110,6 +115,27 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
   useEffect(() => {
     pingBackend(apiBaseUrl);
   }, [apiBaseUrl, pingBackend]);
+
+  useEffect(() => {
+    let active = true;
+    setAnalyticsLoading(true);
+    setAnalyticsError(null);
+    fetchDatasetAnalytics(apiBaseUrl)
+      .then((data) => {
+        if (active) setAnalytics(data);
+      })
+      .catch((err: unknown) => {
+        if (!active) return;
+        setAnalytics(null);
+        setAnalyticsError(err instanceof Error ? err.message : 'Unable to load dataset analytics.');
+      })
+      .finally(() => {
+        if (active) setAnalyticsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [apiBaseUrl]);
 
   // Close profile dropdown on outside click or Escape
   useEffect(() => {
@@ -433,7 +459,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
           </div>
 
           {activeTab === 'overview' && (
-            <OverviewSection onSelectTab={setActiveTab} apiConnected={health.connected} />
+            <OverviewSection
+              onSelectTab={setActiveTab}
+              apiConnected={health.connected}
+              analytics={analytics}
+              analyticsLoading={analyticsLoading}
+              analyticsError={analyticsError}
+            />
           )}
           {activeTab === 'predict' && (
             <PredictionSection
@@ -445,7 +477,13 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
               }}
             />
           )}
-          {activeTab === 'insights' && <InsightsSection />}
+          {activeTab === 'insights' && (
+            <InsightsSection
+              analytics={analytics}
+              analyticsLoading={analyticsLoading}
+              analyticsError={analyticsError}
+            />
+          )}
           {activeTab === 'batch' && (
             <BatchSection
               apiBaseUrl={apiBaseUrl}
@@ -567,11 +605,11 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
                 Expected FastAPI Endpoints
               </div>
               <div className="font-mono-data space-y-1">
-                <div>GET  /health — connection availability check</div>
-                <div>POST /predict — 12-feature JSON single prediction</div>
-                <div>POST /predict/batch — multipart CSV / XLSX / XML</div>
-                <div>GET  /model-info (or /metrics) — actual model evaluation</div>
-                <div>Static mount: /public/favicon.png for user favicon</div>
+                <div>GET  /api/health — backend/model availability check</div>
+                <div>GET  /api/analytics — live dataset statistics and charts</div>
+                <div>POST /api/predict — 12-feature JSON single prediction</div>
+                <div>POST /api/predict-batch — multipart CSV / XLSX / XML</div>
+                <div>GET  /api/meta — model evaluation metrics</div>
               </div>
             </div>
           </div>

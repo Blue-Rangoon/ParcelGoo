@@ -82,7 +82,7 @@ export const ModelPerformanceSection: React.FC<ModelPerformanceSectionProps> = (
       value: metrics?.model_name ?? 'HistGradientBoosting',
       sub: metrics?.calibration_method
         ? `Calibration: ${metrics.calibration_method}`
-        : 'Calibrated gradient boosting',
+        : 'HistGradientBoosting; not post-hoc calibrated',
       isUnavailable: false,
     },
     {
@@ -118,7 +118,7 @@ export const ModelPerformanceSection: React.FC<ModelPerformanceSectionProps> = (
         <div>
           <h2 className="text-[16px] font-bold">Evaluated Model Metadata</h2>
           <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-            Scores load strictly from FastAPI model metadata ({apiBaseUrl}/model-info or /metrics).
+            Scores load from the trained model metadata at {apiBaseUrl}/api/meta.
             Unavailable metrics are never estimated or made up.
           </p>
         </div>

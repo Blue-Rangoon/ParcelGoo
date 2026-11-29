@@ -1,485 +1,350 @@
 import React, { useMemo, useState } from 'react';
 import { Info } from 'lucide-react';
 import { ChartCanvas } from '../../components/ChartCanvas';
-import {
-  DEMO_CATEGORIES,
-  DEMO_MONTHLY_TREND,
-  DEMO_OVERVIEW_KPIS,
-  DEMO_REGIONS,
-  DEMO_SHIPPING_MODES,
-  MARKETS,
-} from '../../services/api';
+import type { DatasetAnalytics } from '../../services/api';
 
-export const InsightsSection: React.FC = () => {
+interface InsightsSectionProps {
+  analytics: DatasetAnalytics | null;
+  analyticsLoading: boolean;
+  analyticsError: string | null;
+}
+
+export const InsightsSection: React.FC<InsightsSectionProps> = ({
+  analytics,
+  analyticsLoading,
+  analyticsError,
+}) => {
   const [marketFilter, setMarketFilter] = useState<string>('ALL');
   const [trendView, setTrendView] = useState<'rate' | 'volume'>('rate');
 
+  const markets = useMemo(
+    () => [...new Set((analytics?.regions ?? []).map((region) => region.market))].sort(),
+    [analytics]
+  );
   const regions = useMemo(() => {
-    const list =
-      marketFilter === 'ALL'
-        ? DEMO_REGIONS
-        : DEMO_REGIONS.filter((r) => r.market === marketFilter);
-    return [...list].sort((a, b) => b.lateRate - a.lateRate);
-  }, [marketFilter]);
+    const list = (analytics?.regions ?? []).filter(
+      (region) => marketFilter === 'ALL' || region.market === marketFilter
+    );
+    return [...list].sort((a, b) => b.late_rate - a.late_rate);
+  }, [analytics, marketFilter]);
 
-  const latePct = Number((DEMO_OVERVIEW_KPIS.overallLateRate * 100).toFixed(1));
-  const onTimePct = Number((DEMO_OVERVIEW_KPIS.onTimeRate * 100).toFixed(1));
+  if (!analytics) {
+    return (
+      <div className="pg-card p-8 text-center pg-fade-in">
+        <Info size={20} className="mx-auto mb-2" style={{ color: 'var(--brand-blue-accent)' }} />
+        <h2 className="font-semibold">{analyticsLoading ? 'Loading live insights…' : 'Insights unavailable'}</h2>
+        <p className="text-[13px] mt-1" style={{ color: 'var(--text-muted)' }}>
+          {analyticsLoading
+            ? 'Calculating statistics from the configured dataset.'
+            : analyticsError ?? 'Connect to FastAPI to view dataset-backed charts.'}
+        </p>
+      </div>
+    );
+  }
+
+  const latePct = Number((analytics.overall_late_rate * 100).toFixed(1));
+  const onTimePct = Number(((analytics.on_time_orders / analytics.total_orders) * 100).toFixed(1));
+  const minRegionRate = Math.floor(Math.min(...regions.map((region) => region.late_rate * 100)) / 5) * 5;
+  const maxRegionRate = Math.ceil(Math.max(...regions.map((region) => region.late_rate * 100)) / 5) * 5;
 
   return (
     <div className="space-y-6 pg-fade-in">
-      {/* Transparent data attribution strip */}
       <div
         className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 rounded-[8px] border text-[13px]"
-        style={{
-          backgroundColor: 'var(--bg-surface)',
-          borderColor: 'var(--border-subtle)',
-          color: 'var(--text-secondary)',
-        }}
+        style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)', color: 'var(--text-secondary)' }}
       >
         <div className="flex items-center gap-2.5">
           <Info size={15} className="shrink-0" style={{ color: 'var(--brand-blue-accent)' }} />
           <span>
-            Showing <strong style={{ color: 'var(--text-primary)' }}>historical demonstration data</strong>{' '}
-            representing aggregate supply-chain proportions. All charts update dynamically with the active theme.
+            <strong style={{ color: 'var(--text-primary)' }}>Observed dataset results</strong> · conditional and distribution
+            statistics are calculated from the source orders, not the notebook’s embedded synthetic sample.
           </span>
         </div>
-        <span className="pg-tag-demo">Demo Dataset · n=180,519</span>
+        <span className="pg-tag-demo">{analytics.dataset_name} · n={analytics.total_orders.toLocaleString('en-US')}</span>
       </div>
 
-      {/* Row 1: Order Trends Over Time (8 cols) + On-Time vs Late Split (4 cols) */}
       <div className="grid lg:grid-cols-12 gap-5">
         <div className="lg:col-span-8 pg-card p-5 sm:p-6">
           <div className="flex flex-wrap items-start justify-between gap-3 mb-5">
             <div>
               <h2 className="text-[15.5px] font-bold">
-                {trendView === 'rate' ? 'Historical Late-Delivery Rate Over Time' : 'Monthly Order Volume Trend'}
+                {trendView === 'rate' ? 'Observed Monthly Late-Delivery Rate' : 'Monthly Order Volume'}
               </h2>
               <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-                {trendView === 'rate'
-                  ? 'Monthly observed percentage of delayed deliveries (demo benchmark)'
-                  : 'Total shipments processed per calendar month across history'}
+                Aggregated by order month using the historical late-delivery label
               </p>
             </div>
-            <div
-              className="inline-flex rounded-[6px] p-0.5 border text-[12px]"
-              style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }}
-              role="group"
-              aria-label="Toggle monthly metric"
-            >
-              {(['rate', 'volume'] as const).map((mode) => (
+            <div className="inline-flex rounded-[6px] p-0.5 border text-[12px]" style={{ backgroundColor: 'var(--bg-subtle)', borderColor: 'var(--border-subtle)' }} role="group" aria-label="Toggle monthly metric">
+              {(['rate', 'volume'] as const).map((view) => (
                 <button
-                  key={mode}
+                  key={view}
                   type="button"
-                  onClick={() => setTrendView(mode)}
-                  className="px-2.5 py-1 rounded-[4px] font-medium border-0 cursor-pointer transition-colors"
+                  onClick={() => setTrendView(view)}
+                  className="px-2.5 py-1 rounded-[4px] font-medium border-0 cursor-pointer"
                   style={{
-                    backgroundColor: trendView === mode ? 'var(--bg-surface)' : 'transparent',
-                    color: trendView === mode ? 'var(--text-primary)' : 'var(--text-muted)',
+                    backgroundColor: trendView === view ? 'var(--bg-surface)' : 'transparent',
+                    color: trendView === view ? 'var(--text-primary)' : 'var(--text-muted)',
                   }}
                 >
-                  {mode === 'rate' ? 'Delay Rate %' : 'Order Volume'}
+                  {view === 'rate' ? 'Delay Rate %' : 'Order Volume'}
                 </button>
               ))}
             </div>
           </div>
-
           <ChartCanvas
             height={255}
-            deps={[trendView]}
-            ariaLabel={
-              trendView === 'rate'
-                ? 'Line chart of historical monthly late-delivery rate percentage'
-                : 'Bar chart of monthly order volumes'
-            }
-            buildConfig={(t) =>
-              trendView === 'rate'
-                ? {
-                    type: 'line',
-                    data: {
-                      labels: DEMO_MONTHLY_TREND.map((m) => m.month),
-                      datasets: [
-                        {
-                          label: 'Late-Delivery Rate (%)',
-                          data: DEMO_MONTHLY_TREND.map((m) => m.lateRate),
-                          borderColor: t.blue,
-                          backgroundColor: t.blueSoft,
-                          borderWidth: 2.25,
-                          pointRadius: 3.5,
-                          pointHoverRadius: 5,
-                          pointBackgroundColor: t.blue,
-                          fill: true,
-                          tension: 0.25,
-                        },
-                      ],
+            deps={[analytics, trendView]}
+            ariaLabel={trendView === 'rate' ? 'Historical monthly observed late-delivery rate' : 'Historical monthly order volume'}
+            buildConfig={(t) => ({
+              type: trendView === 'rate' ? 'line' : 'bar',
+              data: {
+                labels: analytics.monthly_trend.map((month) => month.month),
+                datasets: [{
+                  label: trendView === 'rate' ? 'Late rate (%)' : 'Orders',
+                  data: analytics.monthly_trend.map((month) => trendView === 'rate' ? month.late_rate : month.orders),
+                  borderColor: t.blue,
+                  backgroundColor: trendView === 'rate' ? t.blueSoft : t.blueFill,
+                  borderWidth: 2,
+                  pointRadius: trendView === 'rate' ? 2.5 : 0,
+                  fill: trendView === 'rate',
+                  tension: 0.2,
+                  borderRadius: trendView === 'volume' ? 3 : undefined,
+                }],
+              },
+              options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { grid: { display: false }, ticks: { color: t.textMuted, maxTicksLimit: 12 } },
+                  y: {
+                    beginAtZero: trendView === 'volume',
+                    grid: { color: t.grid },
+                    ticks: {
+                      color: t.textMuted,
+                      callback: (v) => trendView === 'rate' ? `${v}%` : Number(v).toLocaleString('en-US'),
                     },
-                    options: {
-                      plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                          callbacks: {
-                            label: (ctx) => ` Late Rate: ${ctx.parsed.y}%`,
-                          },
-                        },
-                      },
-                      scales: {
-                        x: {
-                          grid: { display: false },
-                          ticks: {
-                            color: t.textMuted,
-                            font: { family: "'JetBrains Mono', monospace", size: 11 },
-                          },
-                        },
-                        y: {
-                          min: 50,
-                          max: 60,
-                          grid: { color: t.grid },
-                          ticks: {
-                            color: t.textMuted,
-                            callback: (v) => `${v}%`,
-                            font: { family: "'JetBrains Mono', monospace", size: 11 },
-                          },
-                        },
-                      },
-                    },
-                  }
-                : {
-                    type: 'bar',
-                    data: {
-                      labels: DEMO_MONTHLY_TREND.map((m) => m.month),
-                      datasets: [
-                        {
-                          label: 'Orders',
-                          data: DEMO_MONTHLY_TREND.map((m) => m.orders),
-                          backgroundColor: t.blueFill,
-                          borderRadius: 4,
-                        },
-                      ],
-                    },
-                    options: {
-                      plugins: {
-                        legend: { display: false },
-                        tooltip: {
-                          callbacks: {
-                            label: (ctx) =>
-                              ` Orders: ${Number(ctx.parsed.y).toLocaleString('en-US')}`,
-                          },
-                        },
-                      },
-                      scales: {
-                        x: {
-                          grid: { display: false },
-                          ticks: {
-                            color: t.textMuted,
-                            font: { family: "'JetBrains Mono', monospace", size: 11 },
-                          },
-                        },
-                        y: {
-                          beginAtZero: false,
-                          suggestedMin: 12000,
-                          grid: { color: t.grid },
-                          ticks: {
-                            color: t.textMuted,
-                            callback: (v) => `${(Number(v) / 1000).toFixed(0)}k`,
-                            font: { family: "'JetBrains Mono', monospace", size: 11 },
-                          },
-                        },
-                      },
-                    },
-                  }
-            }
+                  },
+                },
+              },
+            })}
           />
         </div>
 
-        {/* On-Time vs Late Doughnut */}
         <div className="lg:col-span-4 pg-card p-5 sm:p-6 flex flex-col justify-between">
           <div>
-            <h2 className="text-[15.5px] font-bold">On-Time vs. Late Share</h2>
-            <p className="text-[12.5px] mt-0.5 mb-4" style={{ color: 'var(--text-muted)' }}>
-              Aggregate proportion across all records
-            </p>
+            <h2 className="text-[15.5px] font-bold">Observed Outcome Share</h2>
+            <p className="text-[12.5px] mt-0.5 mb-4" style={{ color: 'var(--text-muted)' }}>Empirical P(Late) and its complement</p>
           </div>
-
           <div className="relative">
             <ChartCanvas
               height={200}
-              ariaLabel={`Doughnut chart showing ${latePct}% late delivery and ${onTimePct}% on-time delivery`}
+              deps={[analytics]}
+              ariaLabel={`Observed outcomes: ${latePct}% late and ${onTimePct}% on-time`}
               buildConfig={(t) => ({
                 type: 'doughnut',
                 data: {
-                  labels: ['Late Delivery', 'On-Time Delivery'],
-                  datasets: [
-                    {
-                      data: [latePct, onTimePct],
-                      backgroundColor: [t.blue, t.lime],
-                      borderColor: t.surface,
-                      borderWidth: 3,
-                      hoverOffset: 3,
-                    },
-                  ],
+                  labels: ['Late', 'On-time'],
+                  datasets: [{ data: [latePct, onTimePct], backgroundColor: [t.blue, t.lime], borderColor: t.surface, borderWidth: 3 }],
                 },
-                options: {
-                  cutout: '70%',
-                  plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                      callbacks: {
-                        label: (ctx) => ` ${ctx.label}: ${ctx.parsed}%`,
-                      },
-                    },
-                  },
-                },
+                options: { cutout: '70%', plugins: { legend: { display: false } } },
               })}
             />
             <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
-              <span className="font-mono-data text-[24px] font-semibold leading-none">
-                {latePct}%
-              </span>
-              <span className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>
-                Late Share
-              </span>
+              <span className="font-mono-data text-[24px] font-semibold leading-none">{latePct}%</span>
+              <span className="text-[11px] mt-1" style={{ color: 'var(--text-muted)' }}>P(Late)</span>
             </div>
           </div>
-
-          <div
-            className="grid grid-cols-2 gap-3 pt-4 mt-4 border-t text-[12.5px]"
-            style={{ borderColor: 'var(--border-subtle)' }}
-          >
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: 'var(--brand-blue)' }} />
-              <div>
-                <div className="font-mono-data font-semibold">{latePct}%</div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Late (98,977)</div>
-              </div>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: '#C4F013', border: '1px solid rgba(15,23,42,0.18)' }} />
-              <div>
-                <div className="font-mono-data font-semibold">{onTimePct}%</div>
-                <div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>On-Time (81,542)</div>
-              </div>
-            </div>
+          <div className="grid grid-cols-2 gap-3 pt-4 mt-4 border-t text-[12.5px]" style={{ borderColor: 'var(--border-subtle)' }}>
+            <div><div className="font-mono-data font-semibold">{analytics.late_orders.toLocaleString('en-US')}</div><div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>Late · {latePct}%</div></div>
+            <div><div className="font-mono-data font-semibold">{analytics.on_time_orders.toLocaleString('en-US')}</div><div className="text-[11px]" style={{ color: 'var(--text-muted)' }}>On-time · {onTimePct}%</div></div>
           </div>
         </div>
       </div>
 
-      {/* Row 2: Shipping Mode Performance + Product Category Performance */}
-      <div className="grid lg:grid-cols-12 gap-5">
-        <div className="lg:col-span-5 pg-card p-5 sm:p-6">
-          <div className="mb-4">
-            <h2 className="text-[15.5px] font-bold">Shipping Mode Performance</h2>
-            <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              Late-delivery probability by fulfillment tier &amp; window
-            </p>
-          </div>
-          <ChartCanvas
-            height={260}
-            ariaLabel="Horizontal bar chart showing late delivery rates for each shipping mode"
-            buildConfig={(t) => ({
-              type: 'bar',
-              data: {
-                labels: DEMO_SHIPPING_MODES.map((m) => `${m.mode} (${m.scheduledDays}d)`),
-                datasets: [
-                  {
-                    label: 'Late Rate (%)',
-                    data: DEMO_SHIPPING_MODES.map((m) => Number((m.lateRate * 100).toFixed(1))),
-                    backgroundColor: DEMO_SHIPPING_MODES.map((m) =>
-                      m.lateRate >= 0.7 ? t.blueFill : t.teal
-                    ),
-                    borderRadius: 4,
-                    barThickness: 24,
-                  },
-                ],
-              },
-              options: {
-                indexAxis: 'y',
-                plugins: {
-                  legend: { display: false },
-                  tooltip: {
-                    callbacks: {
-                      label: (ctx) => {
-                        const row = DEMO_SHIPPING_MODES[ctx.dataIndex];
-                        return ` ${ctx.parsed.x}% late (${row.orders.toLocaleString('en-US')} orders)`;
-                      },
-                    },
-                  },
-                },
-                scales: {
-                  x: {
-                    min: 0,
-                    max: 100,
-                    grid: { color: t.grid },
-                    ticks: {
-                      color: t.textMuted,
-                      callback: (v) => `${v}%`,
-                      font: { family: "'JetBrains Mono', monospace", size: 10.5 },
-                    },
-                  },
-                  y: {
-                    grid: { display: false },
-                    ticks: {
-                      color: t.text,
-                      font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5 },
-                    },
-                  },
-                },
-              },
-            })}
-          />
-          <p className="text-[12px] mt-3 leading-[1.5]" style={{ color: 'var(--text-muted)' }}>
-            Tighter SLA promises (First Class, Second Class) record substantially elevated delay
-            frequency relative to 4-day Standard Class dispatch.
+      <div className="pg-card p-5 sm:p-6">
+        <div className="mb-4">
+          <h2 className="text-[15.5px] font-bold">Conditional Probability &amp; Bayes’ Theorem by Shipping Mode</h2>
+          <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            P(Late | Mode) = late orders in mode / all orders in mode · P(Mode | Late) = late orders in mode / all late orders
           </p>
         </div>
-
-        <div className="lg:col-span-7 pg-card p-5 sm:p-6">
-          <div className="mb-4">
-            <h2 className="text-[15.5px] font-bold">Product Category Delay Rate</h2>
-            <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              Top historical categories sorted by delayed-shipment proportion
-            </p>
-          </div>
-          <ChartCanvas
-            height={285}
-            ariaLabel="Horizontal bar chart comparing late-delivery rate across 10 product categories"
-            buildConfig={(t) => ({
-              type: 'bar',
-              data: {
-                labels: DEMO_CATEGORIES.map((c) => c.category),
-                datasets: [
-                  {
-                    label: 'Late Rate (%)',
-                    data: DEMO_CATEGORIES.map((c) => Number((c.lateRate * 100).toFixed(1))),
-                    backgroundColor: t.blueFill,
-                    borderRadius: 3,
-                    barThickness: 15,
-                  },
-                ],
-              },
-              options: {
-                indexAxis: 'y',
-                plugins: {
-                  legend: { display: false },
-                  tooltip: {
-                    callbacks: {
-                      label: (ctx) => {
-                        const row = DEMO_CATEGORIES[ctx.dataIndex];
-                        return ` ${ctx.parsed.x}% late (${row.orders.toLocaleString('en-US')} orders)`;
-                      },
-                    },
-                  },
-                },
-                scales: {
-                  x: {
-                    min: 50,
-                    max: 58,
-                    grid: { color: t.grid },
-                    ticks: {
-                      color: t.textMuted,
-                      callback: (v) => `${v}%`,
-                      font: { family: "'JetBrains Mono', monospace", size: 10.5 },
-                    },
-                  },
-                  y: {
-                    grid: { display: false },
-                    ticks: {
-                      color: t.text,
-                      font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5 },
-                    },
-                  },
-                },
-              },
-            })}
-          />
-        </div>
-      </div>
-
-      {/* Row 3: Region-wise performance with interactive market filter */}
-      <div className="pg-card p-5 sm:p-6">
-        <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
-          <div>
-            <h2 className="text-[15.5px] font-bold">Region-Wise Delivery Performance</h2>
-            <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
-              Compare late-delivery proportion by order region and filter by market
-            </p>
-          </div>
-
-          <div className="flex flex-wrap gap-1.5" role="group" aria-label="Filter regions by market">
-            {['ALL', ...MARKETS].map((mkt) => {
-              const active = marketFilter === mkt;
-              return (
-                <button
-                  key={mkt}
-                  type="button"
-                  onClick={() => setMarketFilter(mkt)}
-                  className="px-2.5 py-1 rounded-[5px] text-[12px] font-medium border cursor-pointer transition-colors"
-                  style={{
-                    backgroundColor: active ? 'var(--brand-blue-soft)' : 'transparent',
-                    borderColor: active ? 'var(--brand-blue-border)' : 'var(--border-subtle)',
-                    color: active ? 'var(--brand-blue-accent)' : 'var(--text-secondary)',
-                  }}
-                >
-                  {mkt === 'ALL' ? 'All Markets' : mkt}
-                </button>
-              );
-            })}
-          </div>
-        </div>
-
         <ChartCanvas
-          height={Math.max(210, regions.length * 26)}
-          deps={[marketFilter]}
-          ariaLabel="Region-wise delivery delay probability bar chart"
+          height={270}
+          deps={[analytics]}
+          ariaLabel="Conditional late probability and Bayesian posterior share by shipping mode"
           buildConfig={(t) => ({
             type: 'bar',
             data: {
-              labels: regions.map((r) => r.region),
+              labels: analytics.shipping_modes.map((mode) => mode.mode),
               datasets: [
-                {
-                  label: 'Late Rate (%)',
-                  data: regions.map((r) => Number((r.lateRate * 100).toFixed(1))),
-                  backgroundColor: regions.map((r) =>
-                    r.lateRate >= 0.56 ? t.blue : t.slate
-                  ),
-                  borderRadius: 3,
-                  barThickness: 16,
-                },
+                { label: 'P(Late | Mode) %', data: analytics.shipping_modes.map((mode) => mode.late_rate * 100), backgroundColor: t.blueFill, borderRadius: 4 },
+                { label: 'P(Mode | Late) %', data: analytics.shipping_modes.map((mode) => mode.posterior_share * 100), backgroundColor: t.teal, borderRadius: 4 },
               ],
             },
             options: {
-              indexAxis: 'y',
-              plugins: {
-                legend: { display: false },
-                tooltip: {
-                  callbacks: {
-                    label: (ctx) => {
-                      const row = regions[ctx.dataIndex];
-                      return ` ${ctx.parsed.x}% late · ${row.market} (${row.orders.toLocaleString('en-US')} orders)`;
-                    },
-                  },
-                },
-              },
+              plugins: { legend: { position: 'top', align: 'end' } },
               scales: {
-                x: {
-                  min: 44,
-                  max: 62,
-                  grid: { color: t.grid },
-                  ticks: {
-                    color: t.textMuted,
-                    callback: (v) => `${v}%`,
-                    font: { family: "'JetBrains Mono', monospace", size: 10.5 },
-                  },
-                },
-                y: {
-                  grid: { display: false },
-                  ticks: {
-                    color: t.text,
-                    font: { family: "'Plus Jakarta Sans', sans-serif", size: 11.5 },
-                  },
-                },
+                x: { grid: { display: false }, ticks: { color: t.textMuted } },
+                y: { min: 0, max: 100, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: (v) => `${v}%` } },
               },
             },
           })}
         />
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-5">
+        <div className="pg-card p-5 sm:p-6">
+          <div className="mb-4">
+            <h2 className="text-[15.5px] font-bold">Product Category Delay Rate</h2>
+            <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>Highest observed late shares (up to 12 categories)</p>
+          </div>
+          <ChartCanvas
+            height={Math.max(240, analytics.categories.length * 25)}
+            deps={[analytics]}
+            ariaLabel="Observed delivery delay rate by product category"
+            buildConfig={(t) => ({
+              type: 'bar',
+              data: {
+                labels: analytics.categories.map((row) => row.category),
+                datasets: [{ label: 'Late rate (%)', data: analytics.categories.map((row) => row.late_rate * 100), backgroundColor: t.blueFill, borderRadius: 3, barThickness: 15 }],
+              },
+              options: {
+                indexAxis: 'y',
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { beginAtZero: true, max: 100, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: (v) => `${v}%` } },
+                  y: { grid: { display: false }, ticks: { color: t.text } },
+                },
+              },
+            })}
+          />
+        </div>
+
+        <div className="pg-card p-5 sm:p-6">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <div>
+              <h2 className="text-[15.5px] font-bold">Region-Wise Delivery Performance</h2>
+              <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>Filter the empirical late rate by market</p>
+            </div>
+            <select className="pg-input w-auto text-[12px]" value={marketFilter} onChange={(event) => setMarketFilter(event.target.value)} aria-label="Filter regions by market">
+              <option value="ALL">All markets</option>
+              {markets.map((market) => <option key={market} value={market}>{market}</option>)}
+            </select>
+          </div>
+          <ChartCanvas
+            height={Math.max(230, regions.length * 25)}
+            deps={[analytics, marketFilter]}
+            ariaLabel={`Observed late rate for ${regions.length} regions`}
+            buildConfig={(t) => ({
+              type: 'bar',
+              data: {
+                labels: regions.map((row) => row.region),
+                datasets: [{
+                  label: 'Late rate (%)',
+                  data: regions.map((row) => Number((row.late_rate * 100).toFixed(1))),
+                  backgroundColor: regions.map((row) => row.late_rate >= analytics.overall_late_rate ? t.blue : t.teal),
+                  borderRadius: 3,
+                  barThickness: 14,
+                }],
+              },
+              options: {
+                indexAxis: 'y',
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { min: Math.max(0, minRegionRate - 5), max: Math.min(100, maxRegionRate + 5), grid: { color: t.grid }, ticks: { color: t.textMuted, callback: (v) => `${v}%` } },
+                  y: { grid: { display: false }, ticks: { color: t.text } },
+                },
+              },
+            })}
+          />
+        </div>
+      </div>
+
+      <div className="grid lg:grid-cols-2 gap-5">
+        <div className="pg-card p-5 sm:p-6">
+          <h2 className="text-[15.5px] font-bold">Binomial Batch Delay Forecast</h2>
+          <p className="text-[12.5px] mt-1 mb-4" style={{ color: 'var(--text-muted)' }}>
+            n={analytics.binomial.trials}, p=P(Late)={analytics.binomial.p_delay.toFixed(3)} · assumes independent orders
+          </p>
+          <div className="grid grid-cols-3 gap-2 mb-3 text-center text-[11px]">
+            <div className="rounded border p-2" style={{ borderColor: 'var(--border-subtle)' }}>Mean {analytics.binomial.mean.toFixed(2)}</div>
+            <div className="rounded border p-2" style={{ borderColor: 'var(--border-subtle)' }}>SD {analytics.binomial.std_dev.toFixed(2)}</div>
+            <div className="rounded border p-2" style={{ borderColor: 'var(--border-subtle)' }}>P(X≥3) {(analytics.binomial.prob_at_least_3 * 100).toFixed(1)}%</div>
+          </div>
+          <ChartCanvas
+            height={230}
+            deps={[analytics]}
+            ariaLabel="Binomial probability mass function for delayed orders in a batch of ten"
+            buildConfig={(t) => ({
+              type: 'bar',
+              data: {
+                labels: analytics.binomial.pmf.map((item) => item.x),
+                datasets: [{ label: 'P(X = x)', data: analytics.binomial.pmf.map((item) => item.probability * 100), backgroundColor: t.blueFill, borderRadius: 3 }],
+              },
+              options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { title: { display: true, text: 'Delayed orders in batch (x)', color: t.textMuted }, grid: { display: false }, ticks: { color: t.textMuted } },
+                  y: { beginAtZero: true, title: { display: true, text: 'Probability (%)', color: t.textMuted }, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: (v) => `${v}%` } },
+                },
+              },
+            })}
+          />
+        </div>
+
+        <div className="pg-card p-5 sm:p-6">
+          <h2 className="text-[15.5px] font-bold">Poisson Daily Delay Counts</h2>
+          <p className="text-[12.5px] mt-1 mb-4" style={{ color: 'var(--text-muted)' }}>
+            λ={analytics.poisson.lambda.toFixed(2)} observed late orders per calendar day · Poisson approximation
+          </p>
+          <ChartCanvas
+            height={230}
+            deps={[analytics]}
+            ariaLabel="Poisson probability mass function for daily delayed order counts"
+            buildConfig={(t) => ({
+              type: 'bar',
+              data: {
+                labels: analytics.poisson.pmf.map((item) => item.x),
+                datasets: [{ label: 'P(X = x)', data: analytics.poisson.pmf.map((item) => item.probability * 100), backgroundColor: t.teal, borderRadius: 2 }],
+              },
+              options: {
+                plugins: { legend: { display: false } },
+                scales: {
+                  x: { title: { display: true, text: 'Late orders per day (x)', color: t.textMuted }, grid: { display: false }, ticks: { color: t.textMuted, maxTicksLimit: 15 } },
+                  y: { beginAtZero: true, title: { display: true, text: 'Probability (%)', color: t.textMuted }, grid: { color: t.grid }, ticks: { color: t.textMuted, callback: (v) => `${v}%` } },
+                },
+              },
+            })}
+          />
+        </div>
+      </div>
+
+      <div className="pg-card p-5 sm:p-6">
+        <div className="mb-4">
+          <h2 className="text-[15.5px] font-bold">Descriptive Statistics &amp; Dispersion</h2>
+          <p className="text-[12.5px] mt-0.5" style={{ color: 'var(--text-muted)' }}>
+            Sample variance and standard deviation; quartiles use the empirical distribution
+          </p>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-[12px]">
+            <thead>
+              <tr className="border-b font-mono-data text-[10px] uppercase" style={{ borderColor: 'var(--border-subtle)', color: 'var(--text-muted)' }}>
+                {['Feature', 'n', 'Mean', 'Median', 'Variance', 'Std. dev.', 'Q1', 'Q3', 'IQR', 'Skew'].map((label) => <th key={label} className="py-2 px-2 font-medium whitespace-nowrap">{label}</th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {analytics.descriptive_statistics.map((row) => (
+                <tr key={row.feature} className="border-b last:border-b-0" style={{ borderColor: 'var(--border-subtle)' }}>
+                  <td className="py-2.5 px-2 font-medium whitespace-nowrap">{row.feature}</td>
+                  <td className="py-2.5 px-2 font-mono-data">{row.count.toLocaleString('en-US')}</td>
+                  {[row.mean, row.median, row.variance, row.std_dev, row.q1, row.q3, row.iqr].map((value, index) => <td key={index} className="py-2.5 px-2 font-mono-data">{value.toFixed(3)}</td>)}
+                  <td className="py-2.5 px-2 font-mono-data">{row.skewness === null ? '—' : row.skewness.toFixed(3)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p className="text-[11.5px] mt-4 leading-[1.5]" style={{ color: 'var(--text-muted)' }}>{analytics.methodology}</p>
       </div>
     </div>
   );

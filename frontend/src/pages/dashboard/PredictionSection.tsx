@@ -271,7 +271,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
         >
           <div className="flex items-center justify-between mb-2">
             <span className="font-mono-data text-[11.5px] font-semibold" style={{ color: 'var(--brand-blue-accent)' }}>
-              POST {apiBaseUrl}/predict
+              POST {apiBaseUrl}/api/predict
             </span>
             <span className="font-mono-data text-[10.5px]" style={{ color: 'var(--text-muted)' }}>
               12 supported pre-shipment features
@@ -607,7 +607,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
               <Loader2 size={28} className="animate-spin mx-auto" style={{ color: 'var(--brand-blue-accent)' }} />
               <p className="text-[13.5px] font-medium">Sending order features to FastAPI…</p>
               <p className="font-mono-data text-[11px]" style={{ color: 'var(--text-muted)' }}>
-                POST {apiBaseUrl}/predict
+                POST {apiBaseUrl}/api/predict
               </p>
             </div>
           )}

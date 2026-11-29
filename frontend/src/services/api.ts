@@ -90,6 +90,56 @@ export interface ModelMetricsResponse {
   calibration_bins?: Array<{ predicted: number; observed: number; count?: number }>;
 }
 
+export interface DatasetAnalytics {
+  dataset_name: string;
+  total_orders: number;
+  late_orders: number;
+  on_time_orders: number;
+  overall_late_rate: number;
+  avg_scheduled_days: number;
+  median_scheduled_days: number;
+  shipping_modes: Array<{
+    mode: string;
+    orders: number;
+    late_orders: number;
+    late_rate: number;
+    on_time_rate: number;
+    posterior_share: number;
+    scheduled_days: number | null;
+  }>;
+  regions: Array<{ region: string; market: string; orders: number; late_rate: number }>;
+  categories: Array<{ category: string; orders: number; late_rate: number }>;
+  monthly_trend: Array<{ month: string; orders: number; late_rate: number }>;
+  descriptive_statistics: Array<{
+    feature: string;
+    count: number;
+    mean: number;
+    median: number;
+    variance: number;
+    std_dev: number;
+    q1: number;
+    q3: number;
+    iqr: number;
+    skewness: number | null;
+  }>;
+  binomial: {
+    trials: number;
+    p_delay: number;
+    mean: number;
+    variance: number;
+    std_dev: number;
+    prob_at_least_3: number;
+    prob_exact_5: number;
+    pmf: Array<{ x: number; probability: number }>;
+  };
+  poisson: {
+    lambda: number;
+    prob_zero: number;
+    pmf: Array<{ x: number; probability: number }>;
+  };
+  methodology: string;
+}
+
 export interface ApiHealthResult {
   connected: boolean;
   statusCode?: number;
@@ -223,17 +273,24 @@ async function fetchWithTimeout(
 
 export async function checkBackendHealth(baseUrl = getApiBaseUrl()): Promise<ApiHealthResult> {
   const start = performance.now();
-  const candidates = ['/health', '/'];
+  const candidates = ['/api/health'];
   for (const path of candidates) {
     try {
       const res = await fetchWithTimeout(`${baseUrl}${path}`, { method: 'GET' }, 3500);
       const latencyMs = Math.round(performance.now() - start);
       if (res.ok) {
+        const data = (await res.json()) as { model_ready?: boolean; dataset_ready?: boolean };
+        const details = [
+          data.model_ready === false ? 'model artifact missing' : null,
+          data.dataset_ready === false ? 'dataset missing' : null,
+        ].filter(Boolean);
         return {
           connected: true,
           statusCode: res.status,
           latencyMs,
-          message: `Connected to FastAPI (${baseUrl}${path})`,
+          message: details.length
+            ? `FastAPI reachable at ${baseUrl}; ${details.join('; ')}.`
+            : `Connected to FastAPI (${baseUrl}${path})`,
         };
       }
     } catch {
@@ -247,7 +304,7 @@ export async function checkBackendHealth(baseUrl = getApiBaseUrl()): Promise<Api
 }
 
 /**
- * Calls FastAPI POST /predict using exact backend contract keys.
+ * Calls FastAPI POST /api/predict using the dashboard's order-time feature names.
  * Throws a clear descriptive error if unreachable or invalid — never fakes a response.
  */
 export async function requestPrediction(
@@ -257,7 +314,7 @@ export async function requestPrediction(
   let response: Response;
   try {
     response = await fetchWithTimeout(
-      `${baseUrl}/predict`,
+      `${baseUrl}/api/predict`,
       {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -269,8 +326,8 @@ export async function requestPrediction(
     const isAbort = err instanceof DOMException && err.name === 'AbortError';
     throw new Error(
       isAbort
-        ? `Request to ${baseUrl}/predict timed out after 10 seconds.`
-        : `Unable to reach the FastAPI backend at ${baseUrl}/predict. Confirm the server is running with CORS enabled.`
+        ? `Request to ${baseUrl}/api/predict timed out after 10 seconds.`
+        : `Unable to reach the FastAPI backend at ${baseUrl}/api/predict. Confirm the server is running with CORS enabled.`
     );
   }
 
@@ -321,7 +378,13 @@ export async function requestPrediction(
       ? data.risk_level
       : typeof data.risk_category === 'string'
         ? data.risk_category
-        : undefined;
+        : typeof data.risk_band === 'string'
+          ? data.risk_band
+          : undefined;
+  const recommendation =
+    data.recommendation && typeof data.recommendation === 'object'
+      ? (data.recommendation as Record<string, unknown>)
+      : undefined;
 
   return {
     late_probability: rawLate,
@@ -332,19 +395,23 @@ export async function requestPrediction(
         ? data.predicted_class
         : undefined,
     explanation:
-      typeof data.explanation === 'string' ? data.explanation : undefined,
+      typeof data.explanation === 'string'
+        ? data.explanation
+        : typeof recommendation?.seller_action === 'string'
+          ? recommendation.seller_action
+          : undefined,
     source: 'fastapi',
     raw: data,
   };
 }
 
 /**
- * Calls FastAPI POST /predict/batch with multipart/form-data file upload.
+ * Calls FastAPI POST /api/predict-batch with multipart/form-data file upload.
  * Strictly supports .csv, .xlsx, and .xml. Never simulates a success when offline.
  */
 export async function requestBatchPrediction(
   file: File,
-  endpointPath = '/predict/batch',
+  endpointPath = '/api/predict-batch',
   baseUrl = getApiBaseUrl()
 ): Promise<BatchResultResponse> {
   const formData = new FormData();
@@ -404,30 +471,64 @@ export async function requestBatchPrediction(
     ? (data.predictions as Array<Record<string, unknown>>)
     : Array.isArray(data.results)
       ? (data.results as Array<Record<string, unknown>>)
-      : undefined;
+      : Array.isArray(data.preview)
+        ? (data.preview as Array<Record<string, unknown>>)
+        : undefined;
+  const summary =
+    data.summary && typeof data.summary === 'object'
+      ? (data.summary as Record<string, unknown>)
+      : data;
+  const riskBreakdown =
+    summary.risk_breakdown && typeof summary.risk_breakdown === 'object'
+      ? (summary.risk_breakdown as Record<string, unknown>)
+      : {};
 
   const totalRows =
-    typeof data.total_rows === 'number'
-      ? data.total_rows
-      : typeof data.count === 'number'
-        ? data.count
+    typeof summary.total_rows === 'number'
+      ? summary.total_rows
+      : typeof summary.rows === 'number'
+        ? summary.rows
+        : typeof summary.count === 'number'
+          ? summary.count
         : predictions
           ? predictions.length
           : 0;
 
   return {
     total_rows: totalRows,
-    high_risk_count: typeof data.high_risk_count === 'number' ? data.high_risk_count : undefined,
+    high_risk_count:
+      typeof summary.high_risk_count === 'number'
+        ? summary.high_risk_count
+        : typeof riskBreakdown.High === 'number' || typeof riskBreakdown.Critical === 'number'
+          ? Number(riskBreakdown.High ?? 0) + Number(riskBreakdown.Critical ?? 0)
+          : undefined,
     moderate_risk_count:
-      typeof data.moderate_risk_count === 'number' ? data.moderate_risk_count : undefined,
-    low_risk_count: typeof data.low_risk_count === 'number' ? data.low_risk_count : undefined,
+      typeof summary.moderate_risk_count === 'number'
+        ? summary.moderate_risk_count
+        : typeof riskBreakdown.Medium === 'number'
+          ? riskBreakdown.Medium
+          : typeof riskBreakdown.Moderate === 'number'
+            ? riskBreakdown.Moderate
+            : undefined,
+    low_risk_count:
+      typeof summary.low_risk_count === 'number'
+        ? summary.low_risk_count
+        : typeof riskBreakdown.Low === 'number'
+          ? riskBreakdown.Low
+          : undefined,
     predicted_late_count:
-      typeof data.predicted_late_count === 'number' ? data.predicted_late_count : undefined,
+      typeof summary.predicted_late_count === 'number'
+        ? summary.predicted_late_count
+        : typeof summary.high_or_critical === 'number'
+          ? summary.high_or_critical
+          : undefined,
     average_late_probability:
-      typeof data.average_late_probability === 'number'
-        ? data.average_late_probability
-        : typeof data.mean_late_probability === 'number'
-          ? data.mean_late_probability
+      typeof summary.average_late_probability === 'number'
+        ? summary.average_late_probability
+        : typeof summary.avg_probability_late === 'number'
+          ? summary.avg_probability_late
+          : typeof summary.mean_late_probability === 'number'
+            ? summary.mean_late_probability
           : undefined,
     download_url:
       typeof data.download_url === 'string' ? data.download_url : undefined,
@@ -444,19 +545,66 @@ export async function requestBatchPrediction(
 export async function fetchModelMetrics(
   baseUrl = getApiBaseUrl()
 ): Promise<ModelMetricsResponse | null> {
-  const candidates = ['/model-info', '/metrics', '/model/metrics'];
+  const candidates = ['/api/meta'];
   for (const path of candidates) {
     try {
       const res = await fetchWithTimeout(`${baseUrl}${path}`, { method: 'GET' }, 4500);
       if (res.ok) {
-        const json = (await res.json()) as ModelMetricsResponse;
-        return json;
+        const json = (await res.json()) as Record<string, unknown>;
+        return {
+          model_name: typeof json.model_name === 'string' ? json.model_name : 'HistGradientBoosting',
+          calibration_method:
+            typeof json.calibration_method === 'string' ? json.calibration_method : undefined,
+          brier_score: typeof json.brier_score === 'number' ? json.brier_score : null,
+          roc_auc: typeof json.roc_auc === 'number' ? json.roc_auc : null,
+          accuracy: typeof json.accuracy === 'number' ? json.accuracy : null,
+          train_samples:
+            typeof json.train_samples === 'number'
+              ? json.train_samples
+              : typeof json.train_size === 'number'
+                ? json.train_size
+                : null,
+          test_samples:
+            typeof json.test_samples === 'number'
+              ? json.test_samples
+              : typeof json.test_size === 'number'
+                ? json.test_size
+                : null,
+          split_strategy:
+            typeof json.split_strategy === 'string'
+              ? json.split_strategy
+              : 'Chronological 80/20 split',
+          split_cutoff: typeof json.split_cutoff === 'string' ? json.split_cutoff : undefined,
+          feature_count: Array.isArray(json.features) ? json.features.length : undefined,
+        };
       }
     } catch {
       // continue to next route candidate
     }
   }
   return null;
+}
+
+export async function fetchDatasetAnalytics(
+  baseUrl = getApiBaseUrl()
+): Promise<DatasetAnalytics> {
+  let response: Response;
+  try {
+    response = await fetchWithTimeout(`${baseUrl}/api/analytics`, { method: 'GET' }, 15000);
+  } catch {
+    throw new Error(`Unable to reach dataset analytics at ${baseUrl}/api/analytics.`);
+  }
+  if (!response.ok) {
+    let detail = `HTTP ${response.status}`;
+    try {
+      const body = await response.json();
+      if (typeof body?.detail === 'string') detail = body.detail;
+    } catch {
+      // Keep the HTTP status when the server does not return JSON.
+    }
+    throw new Error(`Dataset analytics request failed (${detail}).`);
+  }
+  return (await response.json()) as DatasetAnalytics;
 }
 
 /* ---------- Opt-In Non-Live Reference Preview Estimator ----------
@@ -513,99 +661,6 @@ export function computeIllustrativePreview(input: PredictionInput): PredictionRe
     source: 'reference-preview',
   };
 }
-
-/* ---------- Clearly Labeled Demonstration Dataset Summaries ----------
- * Aggregate distributions modeled on classic DataCo Global Supply Chain
- * empirical characteristics (~180,519 historical orders) for visualization
- * while FastAPI analytics routes are offline.
- */
-
-export const DEMO_OVERVIEW_KPIS = {
-  totalOrders: 180519,
-  overallLateRate: 0.5483,
-  onTimeRate: 0.4517,
-  avgScheduledDays: 2.93,
-  medianScheduledDays: 4.0,
-};
-
-export interface ShippingModeStat {
-  mode: string;
-  orders: number;
-  lateRate: number;
-  onTimeRate: number;
-  scheduledDays: number;
-}
-
-export const DEMO_SHIPPING_MODES: ShippingModeStat[] = [
-  { mode: 'First Class', orders: 27814, lateRate: 0.953, onTimeRate: 0.047, scheduledDays: 1 },
-  { mode: 'Second Class', orders: 35216, lateRate: 0.766, onTimeRate: 0.234, scheduledDays: 2 },
-  { mode: 'Same Day', orders: 9737, lateRate: 0.457, onTimeRate: 0.543, scheduledDays: 0 },
-  { mode: 'Standard Class', orders: 107752, lateRate: 0.381, onTimeRate: 0.619, scheduledDays: 4 },
-];
-
-export const DEMO_REGIONS: Array<{ region: string; market: string; lateRate: number; orders: number }> = [
-  { region: 'Central Africa', market: 'Africa', lateRate: 0.58, orders: 1677 },
-  { region: 'South Asia', market: 'Pacific Asia', lateRate: 0.563, orders: 7731 },
-  { region: 'East Africa', market: 'Africa', lateRate: 0.559, orders: 1852 },
-  { region: 'Western Europe', market: 'Europe', lateRate: 0.558, orders: 27109 },
-  { region: 'South of USA', market: 'USCA', lateRate: 0.558, orders: 4045 },
-  { region: 'East of USA', market: 'USCA', lateRate: 0.557, orders: 6915 },
-  { region: 'Southeast Asia', market: 'Pacific Asia', lateRate: 0.555, orders: 9539 },
-  { region: 'Central America', market: 'LATAM', lateRate: 0.548, orders: 28341 },
-  { region: 'South America', market: 'LATAM', lateRate: 0.543, orders: 14935 },
-  { region: 'Oceania', market: 'Pacific Asia', lateRate: 0.54, orders: 10148 },
-  { region: 'West of USA', market: 'USCA', lateRate: 0.539, orders: 7993 },
-  { region: 'Canada', market: 'USCA', lateRate: 0.489, orders: 959 },
-];
-
-export const DEMO_CATEGORIES: Array<{ category: string; lateRate: number; orders: number }> = [
-  { category: 'Golf Balls', lateRate: 0.564, orders: 1475 },
-  { category: 'Electronics', lateRate: 0.557, orders: 3156 },
-  { category: 'Indoor/Outdoor Games', lateRate: 0.551, orders: 19298 },
-  { category: 'Fishing', lateRate: 0.549, orders: 17325 },
-  { category: 'Water Sports', lateRate: 0.548, orders: 15540 },
-  { category: 'Cleats', lateRate: 0.548, orders: 24551 },
-  { category: "Women's Apparel", lateRate: 0.547, orders: 21035 },
-  { category: 'Camping & Hiking', lateRate: 0.546, orders: 13729 },
-  { category: "Men's Footwear", lateRate: 0.545, orders: 22246 },
-  { category: 'Cardio Equipment', lateRate: 0.544, orders: 12487 },
-];
-
-export const DEMO_MONTHLY_TREND: Array<{ month: string; lateRate: number; orders: number }> = [
-  { month: 'Jan', lateRate: 54.6, orders: 15220 },
-  { month: 'Feb', lateRate: 55.1, orders: 13890 },
-  { month: 'Mar', lateRate: 54.4, orders: 15410 },
-  { month: 'Apr', lateRate: 54.9, orders: 14820 },
-  { month: 'May', lateRate: 55.3, orders: 15340 },
-  { month: 'Jun', lateRate: 54.2, orders: 14980 },
-  { month: 'Jul', lateRate: 54.7, orders: 15610 },
-  { month: 'Aug', lateRate: 55.0, orders: 15470 },
-  { month: 'Sep', lateRate: 54.8, orders: 14790 },
-  { month: 'Oct', lateRate: 55.2, orders: 15380 },
-  { month: 'Nov', lateRate: 55.5, orders: 14920 },
-  { month: 'Dec', lateRate: 54.5, orders: 14689 },
-];
-
-export interface DemoOrderRecord {
-  refId: string;
-  shippingMode: string;
-  region: string;
-  category: string;
-  scheduledDays: number;
-  price: number;
-  sampleProbLate: number;
-  risk: 'Low' | 'Moderate' | 'High';
-}
-
-export const DEMO_SAMPLE_RECORDS: DemoOrderRecord[] = [
-  { refId: 'SMP-1042', shippingMode: 'First Class', region: 'Western Europe', category: 'Cleats', scheduledDays: 1, price: 59.99, sampleProbLate: 0.94, risk: 'High' },
-  { refId: 'SMP-1043', shippingMode: 'Second Class', region: 'South Asia', category: 'Electronics', scheduledDays: 2, price: 149.99, sampleProbLate: 0.78, risk: 'High' },
-  { refId: 'SMP-1044', shippingMode: 'Same Day', region: 'East of USA', category: "Women's Apparel", scheduledDays: 0, price: 50.0, sampleProbLate: 0.46, risk: 'Moderate' },
-  { refId: 'SMP-1045', shippingMode: 'Standard Class', region: 'Central America', category: 'Fishing', scheduledDays: 4, price: 399.98, sampleProbLate: 0.39, risk: 'Moderate' },
-  { refId: 'SMP-1046', shippingMode: 'Standard Class', region: 'Canada', category: "Men's Footwear", scheduledDays: 4, price: 129.99, sampleProbLate: 0.31, risk: 'Low' },
-  { refId: 'SMP-1047', shippingMode: 'Standard Class', region: 'Oceania', category: 'Water Sports', scheduledDays: 4, price: 199.99, sampleProbLate: 0.33, risk: 'Low' },
-  { refId: 'SMP-1048', shippingMode: 'Second Class', region: 'South America', category: 'Camping & Hiking', scheduledDays: 2, price: 299.98, sampleProbLate: 0.74, risk: 'High' },
-];
 
 /* Conceptual illustration only — demonstrates reliability-diagram shapes */
 export const ILLUSTRATIVE_CALIBRATION = {

@@ -65,7 +65,7 @@ export const BatchSection: React.FC<BatchSectionProps> = ({ apiBaseUrl, onOpenAp
   const [uploadError, setUploadError] = useState<string | null>(null);
   const [uploading, setUploading] = useState(false);
   const [batchResult, setBatchResult] = useState<BatchResultResponse | null>(null);
-  const [endpointPath, setEndpointPath] = useState('/predict/batch');
+  const [endpointPath, setEndpointPath] = useState('/api/predict-batch');
 
   const handleFileCandidate = async (file: File | undefined) => {
     setValidationError(null);

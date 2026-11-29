@@ -31,6 +31,8 @@ from app import (
     risk_band,
     row_from_payload,
     simulate_modes,
+    dataset_analytics,
+    normalize_dict_keys,
 )
 from train_model import FEATURE_COLS, TARGET, load_and_prepare
 
@@ -181,6 +183,41 @@ class TestParcelGooAPIEndpoints(unittest.TestCase):
         for col in FEATURE_COLS:
             self.assertIn(col, df_xml.columns)
         self.assertIn(TARGET, df_xml.columns)
+
+    def test_11_frontend_prediction_fields_map_to_model_features(self):
+        mapped = normalize_dict_keys(
+            {
+                "product_category": "Electronics",
+                "scheduled_shipping_days": 2,
+                "quantity": 3,
+                "discount_rate": 0.1,
+            }
+        )
+        self.assertEqual(mapped["Category Name"], "Electronics")
+        self.assertEqual(mapped["Days for shipment (scheduled)"], 2)
+        self.assertEqual(mapped["Order Item Quantity"], 3)
+        self.assertEqual(mapped["Order Item Discount Rate"], 0.1)
+
+    def test_12_dataset_analytics_use_observed_orders_and_probability_formulas(self):
+        result = dataset_analytics()
+        self.assertEqual(result["dataset_name"], "DataCoSupplyChainDataset.csv")
+        self.assertGreater(result["total_orders"], 0)
+        self.assertEqual(
+            result["late_orders"] + result["on_time_orders"],
+            result["total_orders"],
+        )
+        self.assertEqual(sum(mode["orders"] for mode in result["shipping_modes"]), result["total_orders"])
+        self.assertAlmostEqual(
+            sum(mode["posterior_share"] for mode in result["shipping_modes"]),
+            1.0,
+            places=5,
+        )
+        self.assertAlmostEqual(
+            sum(item["probability"] for item in result["binomial"]["pmf"]),
+            1.0,
+            places=6,
+        )
+        self.assertIn("weather", result["methodology"])
 
 
 if __name__ == "__main__":

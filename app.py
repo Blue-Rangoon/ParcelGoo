@@ -6,6 +6,8 @@ Predicts P(late delivery) from order-time features only.
 from __future__ import annotations
 
 import io
+import math
+from functools import lru_cache
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import Any
@@ -13,12 +15,15 @@ from typing import Any
 import joblib
 import pandas as pd
 from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 
 ROOT = Path(__file__).resolve().parent
 MODEL_PATH = ROOT / "models" / "delay_model.joblib"
 META_PATH = ROOT / "models" / "model_meta.json"
+DATA_PATH = ROOT / "DataCoSupplyChainDataset.csv"
+FRONTEND_DIST_DIR = ROOT / "frontend" / "dist"
 STATIC_DIR = ROOT / "static"
 
 _bundle: dict[str, Any] | None = None
@@ -54,6 +59,19 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=[
+        "http://localhost:5173",
+        "http://127.0.0.1:5173",
+        "http://localhost:4173",
+        "http://127.0.0.1:4173",
+    ],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
 
 CANONICAL_MAP = {
     "shipping_mode": "Shipping Mode",
@@ -63,6 +81,7 @@ CANONICAL_MAP = {
     "market": "Market",
     "category_name": "Category Name",
     "categoryname": "Category Name",
+    "product_category": "Category Name",
     "customer_segment": "Customer Segment",
     "customersegment": "Customer Segment",
     "type": "Type",
@@ -76,6 +95,7 @@ CANONICAL_MAP = {
     "daysscheduled": "Days for shipment (scheduled)",
     "scheduled_days": "Days for shipment (scheduled)",
     "scheduleddays": "Days for shipment (scheduled)",
+    "scheduled_shipping_days": "Days for shipment (scheduled)",
     "order_item_quantity": "Order Item Quantity",
     "orderitemquantity": "Order Item Quantity",
     "quantity": "Order Item Quantity",
@@ -92,6 +112,205 @@ CANONICAL_MAP = {
     "late_delivery_risk": "Late_delivery_risk",
     "latedeliveryrisk": "Late_delivery_risk",
 }
+
+@lru_cache(maxsize=1)
+def dataset_analytics() -> dict[str, Any]:
+    """Calculate aggregate dashboard statistics from the source dataset."""
+    from train_model import TARGET, load_and_prepare
+
+    df = load_and_prepare(DATA_PATH)
+    if df.empty:
+        raise HTTPException(status_code=503, detail="The configured dataset contains no usable orders.")
+
+    late = df[TARGET].astype(int)
+    total_orders = int(len(df))
+    late_orders = int(late.sum())
+    late_rate = float(late.mean())
+
+    mode_frame = (
+        df.groupby("Shipping Mode", dropna=False)[TARGET]
+        .agg(orders="count", late_orders="sum", late_rate="mean")
+        .reset_index()
+    )
+    mode_stats = []
+    for row in mode_frame.to_dict(orient="records"):
+        mode = str(row["Shipping Mode"])
+        scheduled = pd.to_numeric(
+            df.loc[df["Shipping Mode"] == mode, "Days for shipment (scheduled)"],
+            errors="coerce",
+        )
+        orders = int(row["orders"])
+        mode_stats.append(
+            {
+                "mode": mode,
+                "orders": orders,
+                "late_orders": int(row["late_orders"]),
+                "late_rate": round(float(row["late_rate"]), 6),
+                "on_time_rate": round(1 - float(row["late_rate"]), 6),
+                "posterior_share": round(int(row["late_orders"]) / late_orders, 6) if late_orders else 0,
+                "scheduled_days": round(float(scheduled.mean()), 2) if scheduled.notna().any() else None,
+            }
+        )
+
+    region_market = (
+        df.groupby("Order Region")["Market"]
+        .agg(lambda values: values.mode().iloc[0] if not values.mode().empty else "Unknown")
+        .to_dict()
+    )
+    region_frame = (
+        df.groupby("Order Region")[TARGET]
+        .agg(orders="count", late_rate="mean")
+        .reset_index()
+        .sort_values("late_rate", ascending=False)
+    )
+    region_stats = [
+        {
+            "region": str(row["Order Region"]),
+            "market": str(region_market.get(row["Order Region"], "Unknown")),
+            "orders": int(row["orders"]),
+            "late_rate": round(float(row["late_rate"]), 6),
+        }
+        for row in region_frame.to_dict(orient="records")
+    ]
+
+    category_frame = (
+        df.groupby("Category Name")[TARGET]
+        .agg(orders="count", late_rate="mean")
+        .reset_index()
+        .sort_values("late_rate", ascending=False)
+        .head(12)
+    )
+    category_stats = [
+        {
+            "category": str(row["Category Name"]),
+            "orders": int(row["orders"]),
+            "late_rate": round(float(row["late_rate"]), 6),
+        }
+        for row in category_frame.to_dict(orient="records")
+    ]
+
+    valid_dates = pd.to_datetime(df["order_ts"], errors="coerce")
+    monthly_df = df.loc[valid_dates.notna(), [TARGET]].copy()
+    monthly_df["month"] = valid_dates.loc[valid_dates.notna()].dt.to_period("M").astype(str)
+    monthly_frame = (
+        monthly_df.groupby("month")[TARGET]
+        .agg(orders="count", late_rate="mean")
+        .reset_index()
+        .sort_values("month")
+    )
+    monthly_stats = [
+        {
+            "month": str(row["month"]),
+            "orders": int(row["orders"]),
+            "late_rate": round(float(row["late_rate"]) * 100, 2),
+        }
+        for row in monthly_frame.to_dict(orient="records")
+    ]
+
+    numeric_columns = [
+        ("Scheduled shipping days", "Days for shipment (scheduled)"),
+        ("Order item quantity", "Order Item Quantity"),
+        ("Product price", "Product Price"),
+        ("Discount rate", "Order Item Discount Rate"),
+    ]
+    descriptive_stats = []
+    for label, column in numeric_columns:
+        values = pd.to_numeric(df[column], errors="coerce").dropna()
+        if values.empty:
+            continue
+        q1 = float(values.quantile(0.25))
+        q3 = float(values.quantile(0.75))
+        skew = values.skew()
+        descriptive_stats.append(
+            {
+                "feature": label,
+                "count": int(values.count()),
+                "mean": round(float(values.mean()), 4),
+                "median": round(float(values.median()), 4),
+                "variance": round(float(values.var(ddof=1)), 4) if len(values) > 1 else 0,
+                "std_dev": round(float(values.std(ddof=1)), 4) if len(values) > 1 else 0,
+                "q1": round(q1, 4),
+                "q3": round(q3, 4),
+                "iqr": round(q3 - q1, 4),
+                "skewness": round(float(skew), 4) if pd.notna(skew) else None,
+            }
+        )
+
+    trials = 10
+    binomial_pmf = [
+        {
+            "x": x,
+            "probability": round(
+                math.comb(trials, x) * late_rate**x * (1 - late_rate) ** (trials - x),
+                8,
+            ),
+        }
+        for x in range(trials + 1)
+    ]
+
+    daily = df.loc[valid_dates.notna(), [TARGET]].copy()
+    daily["date"] = valid_dates.loc[valid_dates.notna()].dt.floor("D")
+    daily_counts = daily.groupby("date")[TARGET].sum()
+    if not daily_counts.empty:
+        calendar = pd.date_range(daily_counts.index.min(), daily_counts.index.max(), freq="D")
+        daily_counts = daily_counts.reindex(calendar, fill_value=0)
+    poisson_lambda = float(daily_counts.mean()) if not daily_counts.empty else 0
+    poisson_limit = max(10, int(math.ceil(poisson_lambda + 4 * math.sqrt(poisson_lambda))))
+    poisson_pmf = [
+        {
+            "x": x,
+            "probability": round(
+                math.exp(-poisson_lambda) * poisson_lambda**x / math.factorial(x)
+                if poisson_lambda > 0
+                else (1 if x == 0 else 0),
+                10,
+            ),
+        }
+        for x in range(poisson_limit + 1)
+    ]
+
+    return {
+        "dataset_name": DATA_PATH.name,
+        "total_orders": total_orders,
+        "late_orders": late_orders,
+        "on_time_orders": total_orders - late_orders,
+        "overall_late_rate": round(late_rate, 6),
+        "avg_scheduled_days": round(
+            float(pd.to_numeric(df["Days for shipment (scheduled)"], errors="coerce").mean()),
+            4,
+        ),
+        "median_scheduled_days": round(
+            float(pd.to_numeric(df["Days for shipment (scheduled)"], errors="coerce").median()),
+            4,
+        ),
+        "shipping_modes": mode_stats,
+        "regions": region_stats,
+        "categories": category_stats,
+        "monthly_trend": monthly_stats,
+        "descriptive_statistics": descriptive_stats,
+        "binomial": {
+            "trials": trials,
+            "p_delay": round(late_rate, 6),
+            "mean": round(trials * late_rate, 4),
+            "variance": round(trials * late_rate * (1 - late_rate), 4),
+            "std_dev": round(math.sqrt(trials * late_rate * (1 - late_rate)), 4),
+            "prob_at_least_3": round(sum(item["probability"] for item in binomial_pmf if item["x"] >= 3), 8),
+            "prob_exact_5": binomial_pmf[5]["probability"],
+            "pmf": binomial_pmf,
+        },
+        "poisson": {
+            "lambda": round(poisson_lambda, 4),
+            "prob_zero": round(math.exp(-poisson_lambda), 10),
+            "pmf": poisson_pmf,
+        },
+        "methodology": (
+            "Historical statistics use one row per order and Late_delivery_risk. "
+            "Binomial assumes independent orders with the observed overall late rate; "
+            "Poisson uses the observed mean daily late-order count. Notebook-only weather "
+            "and distance features, and its assumed uniform dispatch-time variable, are not "
+            "present in this dataset and are not fabricated."
+        ),
+    }
 
 
 def normalize_dict_keys(d: dict[str, Any]) -> dict[str, Any]:
@@ -206,7 +425,16 @@ def simulate_modes(order: dict[str, Any], bundle: dict[str, Any]) -> list[dict[s
 @app.get("/api/health")
 def health():
     ready = MODEL_PATH.exists()
-    return {"status": "ok" if ready else "model_missing", "model_ready": ready}
+    return {
+        "status": "ok" if ready else "model_missing",
+        "model_ready": ready,
+        "dataset_ready": DATA_PATH.exists(),
+    }
+
+
+@app.get("/api/analytics")
+def analytics():
+    return dataset_analytics()
 
 
 @app.get("/api/meta")
@@ -220,7 +448,7 @@ def meta():
     return {
         **meta_data,
         "options": bundle["options"],
-        "insights": bundle["insights"],
+        "insights": dataset_analytics(),
     }
 
 
@@ -315,7 +543,15 @@ async def predict_batch(file: UploadFile = File(...)):
 
 @app.get("/")
 def index():
-    return FileResponse(STATIC_DIR / "index.html")
+    if (FRONTEND_DIST_DIR / "index.html").exists():
+        return FileResponse(FRONTEND_DIST_DIR / "index.html")
+    return {
+        "message": "ParcelGoo API is running. Start the Vite frontend at http://localhost:5173.",
+        "docs": "/docs",
+    }
 
 
-app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+if STATIC_DIR.exists():
+    app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
+if FRONTEND_DIST_DIR.exists():
+    app.mount("/", StaticFiles(directory=FRONTEND_DIST_DIR, html=True), name="frontend")
