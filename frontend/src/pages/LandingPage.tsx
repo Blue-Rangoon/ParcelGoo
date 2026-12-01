@@ -1112,12 +1112,12 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
 
           <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-[12px]" style={{ color: 'var(--text-muted)' }}>
             <span>© {new Date().getFullYear()} ParcelGoo · All Rights Reserved</span>
-            <span className="inline-flex items-center gap-2 font-mono-data text-[11px]">
-              <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#1565D8' }} title="Primary Blue #1565D8" />
-              <span className="w-2.5 h-2.5 rounded-[2px] border" style={{ backgroundColor: '#0F172A', borderColor: 'var(--border-strong)' }} title="Carbon Ink #0F172A" />
-              <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#C4F013' }} title="Volt Lime #C4F013" />
-              <span className="ml-0.5">ParcelGoo Design System</span>
-            </span>
+              {/* <span className="inline-flex items-center gap-2 font-mono-data text-[11px]">
+                <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#1565D8' }} title="Primary Blue #1565D8" />
+                <span className="w-2.5 h-2.5 rounded-[2px] border" style={{ backgroundColor: '#0F172A', borderColor: 'var(--border-strong)' }} title="Carbon Ink #0F172A" />
+                <span className="w-2.5 h-2.5 rounded-[2px]" style={{ backgroundColor: '#C4F013' }} title="Volt Lime #C4F013" />
+                <span className="ml-0.5">ParcelGoo Design System</span>
+              </span> */}
           </div>
         </div>
       </footer>

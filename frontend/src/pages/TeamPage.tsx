@@ -275,7 +275,7 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
 
           <div className="team-footer-bottom">
             <span>© {new Date().getFullYear()} ParcelGoo · All Rights Reserved</span>
-            <span className="team-footer-palette">
+            {/* <span className="team-footer-palette">
               <span title="Primary Blue #1565D8" style={{ backgroundColor: '#1565D8' }} />
               <span
                 title="Carbon Ink #0F172A"
@@ -283,7 +283,7 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
               />
               <span title="Volt Lime #C4F013" style={{ backgroundColor: '#C4F013' }} />
               <span>ParcelGoo Design System</span>
-            </span>
+            </span> */}
           </div>
         </div>
       </footer>

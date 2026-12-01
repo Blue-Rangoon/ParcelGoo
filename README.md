@@ -1,4 +1,4 @@
-# ParcelGoo
+# ParcelGo
 
 Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on supply-chain datasets, with a seller dashboard for win–win customer ETAs.
 
@@ -13,38 +13,31 @@ Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on su
 
 ## Setup & Execution (Windows PowerShell)
 
-The project has no database requirement. Run the backend and Vite frontend in separate terminals.
+The project has no database requirement. To run the frontend and backend together on one port, FastAPI serves the production frontend build as well as the API.
 
-**Terminal 1 — FastAPI backend:**
-
-```powershell
-cd "C:\Users\OCEAN TECH\OneDrive\Desktop\ParcelGo"
-py -m venv .venv                 # first run only
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-
-# Optional: retrain the model from the included DataCo dataset
-python train_model.py
-
-# Optional: run backend regression tests
-python -m unittest test_parcelgo.py -v
-
-python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000
-```
-
-**Terminal 2 — React/Vite frontend:**
+**First-time setup** — run from the project root:
 
 ```powershell
-cd "C:\Users\OCEAN TECH\OneDrive\Desktop\ParcelGo\frontend"
-npm install                      # first run only
-npm run dev
+py -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+npm --prefix frontend install
 ```
 
-- **Dashboard UI**: the Vite URL printed in Terminal 2 (normally `http://localhost:5173`)
+**Start the integrated app** — run this single command from the project root after setup:
+
+```powershell
+npm --prefix frontend run build; if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000 } else { throw "Frontend build failed; backend was not started." }
+```
+
+The command builds the React frontend into `frontend/dist`, then starts FastAPI. Open:
+
+- **App**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
 - **Interactive Swagger API docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Health check**: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
-The Vite origin on port 5173 is allowed by the local FastAPI CORS configuration. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`.
+Stop the integrated app with **Ctrl+C**. Re-run the start command after frontend changes so the production build is refreshed. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`.
+
+For frontend hot reload during development, run the API with `python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000` and the frontend separately with `npm --prefix frontend run dev`. The Vite development server normally runs at `http://localhost:5173`.
 
 The notebook’s descriptive statistics, conditional probability/Bayes, binomial, and Poisson calculations are adapted to the dataset’s observed order labels. Its embedded sample includes synthetic weather and distance factors that are not columns in the DataCo CSV, so those factors are not presented as real dataset results.
 
