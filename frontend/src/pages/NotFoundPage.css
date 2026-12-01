@@ -4,8 +4,8 @@
   display: grid;
   place-items: center;
   overflow: hidden;
-  background: #1565d8;
-  color: #fff;
+  background: var(--bg-canvas);
+  color: var(--text-primary);
 }
 
 .not-found-content {
@@ -44,7 +44,7 @@
   margin: 18px 0 30px;
   font-size: clamp(1.05rem, 2vw, 1.25rem);
   line-height: 1.55;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--text-secondary);
 }
 
 .not-found-home {
@@ -56,8 +56,8 @@
   padding: 0 28px;
   border: 0;
   border-radius: 999px;
-  background: #0f172a;
-  color: #fff;
+  background: var(--brand-blue);
+  color: var(--text-on-dark);
   font: inherit;
   font-size: 1rem;
   font-weight: 700;
@@ -66,12 +66,12 @@
 }
 
 .not-found-home:hover {
-  background: #1e293b;
+  background: var(--brand-blue-hover);
   transform: translateY(-2px);
 }
 
 .not-found-home:focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid var(--border-focus);
   outline-offset: 4px;
 }
 
