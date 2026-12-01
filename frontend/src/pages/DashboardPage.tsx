@@ -19,8 +19,8 @@ import { ThemeToggle } from '../context/ThemeContext';
 import type { AuthUser } from '../services/auth';
 import {
   checkBackendHealth,
-  DEFAULT_API_BASE_URL,
   fetchDatasetAnalytics,
+  getDefaultApiBaseUrl,
   getApiBaseUrl,
   setApiBaseUrl,
   type ApiHealthResult,
@@ -572,7 +572,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
                   type="url"
                   value={apiUrlDraft}
                   onChange={(e) => setApiUrlDraft(e.target.value)}
-                  placeholder={DEFAULT_API_BASE_URL}
+                  placeholder={getDefaultApiBaseUrl()}
                   className="pg-input font-mono-data text-[13px]"
                 />
               </div>
@@ -580,7 +580,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
               <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
                 <button
                   type="button"
-                  onClick={() => setApiUrlDraft(DEFAULT_API_BASE_URL)}
+                  onClick={() => setApiUrlDraft(getDefaultApiBaseUrl())}
                   className="pg-btn pg-btn-ghost h-9 px-2.5 text-[12px]"
                 >
                   Reset to localhost:8000

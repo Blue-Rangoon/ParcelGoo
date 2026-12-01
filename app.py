@@ -26,6 +26,16 @@ DATA_PATH = ROOT / "DataCoSupplyChainDataset.csv"
 FRONTEND_DIST_DIR = ROOT / "frontend" / "dist"
 STATIC_DIR = ROOT / "static"
 
+if __name__ == "__main__":
+    import subprocess
+
+    subprocess.run(
+        "npm --prefix frontend run build",
+        cwd=ROOT,
+        check=True,
+        shell=True,
+    )
+
 _bundle: dict[str, Any] | None = None
 
 
@@ -555,3 +565,9 @@ if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
 if FRONTEND_DIST_DIR.exists():
     app.mount("/", StaticFiles(directory=FRONTEND_DIST_DIR, html=True), name="frontend")
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8000)

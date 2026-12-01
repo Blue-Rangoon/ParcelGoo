@@ -19,27 +19,35 @@ The project has no database requirement. To run the frontend and backend togethe
 
 ```powershell
 py -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
 npm --prefix frontend install
 ```
 
-**Start the integrated app** — run this single command from the project root after setup:
+**Start the integrated app** — from the project root, activate the virtual environment if needed, then run this single command:
 
 ```powershell
-npm --prefix frontend run build; if ($LASTEXITCODE -eq 0) { .\.venv\Scripts\python.exe -m uvicorn app:app --host 127.0.0.1 --port 8000 } else { throw "Frontend build failed; backend was not started." }
+.\.venv\Scripts\Activate.ps1
+python app.py
 ```
 
-The command builds the React frontend into `frontend/dist`, then starts FastAPI. Open:
+`python app.py` builds the React frontend into `frontend/dist`, then starts FastAPI with the built frontend and API on the same origin. Run it from the ParcelGo project root (the folder containing `app.py`), not from `frontend`. Open:
 
-- **App**: [http://127.0.0.1:8000](http://127.0.0.1:8000)
+- **App**: [http://127.0.0.1:8000](http://127.0.0.1:8000) — use this integrated URL; do not open the Vite port for the one-command workflow
 - **Interactive Swagger API docs**: [http://127.0.0.1:8000/docs](http://127.0.0.1:8000/docs)
 - **Health check**: [http://127.0.0.1:8000/api/health](http://127.0.0.1:8000/api/health)
 
-Stop the integrated app with **Ctrl+C**. Re-run the start command after frontend changes so the production build is refreshed. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`.
+Stop the integrated app with **Ctrl+C**. Re-run `python app.py` after frontend changes so the production build is refreshed. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`. The dashboard API default is `127.0.0.1:8000` to avoid Windows `localhost` resolving to IPv6 while the server is listening on IPv4. A previously saved default of `localhost:8000` is automatically updated.
 
-For frontend hot reload during development, run the API with `python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000` and the frontend separately with `npm --prefix frontend run dev`. The Vite development server normally runs at `http://localhost:5173`.
+For frontend hot reload during development only, run the API with `python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000` and the frontend separately with `npm --prefix frontend run dev`. The Vite development server normally runs at `http://localhost:5173`; FastAPI CORS allows this development origin.
 
 The notebook’s descriptive statistics, conditional probability/Bayes, binomial, and Poisson calculations are adapted to the dataset’s observed order labels. Its embedded sample includes synthetic weather and distance factors that are not columns in the DataCo CSV, so those factors are not presented as real dataset results.
+
+## Vercel Deployment
+
+The root [vercel.json](./vercel.json) declares separate `frontend` (Vite) and `app` (FastAPI) services. It sends `/api/*` and FastAPI documentation routes to the backend service; normal page requests remain with the Vite frontend. The frontend uses the same deployment origin for its API requests on Vercel, and uses `127.0.0.1:8000` for local integrated/development runs.
+
+Connect the repository to Vercel using its multi-service project flow and keep the repository root as the configuration location. The included DataCo CSV is about 96 MB; confirm the Python function bundle remains within Vercel's current Python function size limit during the first deployment. Batch uploads may also be constrained by the platform's request-body limit.
 
 ## Sample Test Files for Batch Upload
 

@@ -1,29 +1,51 @@
 /**
  * ParcelGoo Backend Integration Layer (FastAPI) & Verified Demonstration Reference Data
  *
- * Default base URL: http://localhost:8000 (configurable from the Dashboard API drawer).
+ * Local requests use FastAPI on 127.0.0.1:8000; deployed requests use the same-origin Vercel rewrite.
  * Never fabricates live predictions, upload results, or model performance scores.
  * All offline reference data in this file is clearly labeled in the UI as
  * demonstration data representing typical historical e-commerce supply-chain patterns.
  */
 
-export const DEFAULT_API_BASE_URL = 'http://localhost:8000';
+export const DEFAULT_API_BASE_URL = 'http://127.0.0.1:8000';
 const API_URL_STORAGE_KEY = 'ParcelGoo-api-base-url';
 
+export function getDefaultApiBaseUrl(): string {
+  if (typeof window === 'undefined') return DEFAULT_API_BASE_URL;
+
+  const { hostname, origin, port, protocol } = window.location;
+  if (hostname !== 'localhost' && hostname !== '127.0.0.1') return origin;
+  if (port === '5173' || port === '4173') return DEFAULT_API_BASE_URL;
+
+  return `${protocol}//127.0.0.1${port ? `:${port}` : ''}`;
+}
+
 export function getApiBaseUrl(): string {
+  const defaultUrl = getDefaultApiBaseUrl();
   try {
     const stored = localStorage.getItem(API_URL_STORAGE_KEY);
     if (stored && /^https?:\/\/.+/.test(stored.trim())) {
-      return stored.trim().replace(/\/+$/, '');
+      const clean = stored.trim().replace(/\/+$/, '');
+      const isLoopback = /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(clean);
+      if (
+        clean === 'http://localhost:8000' ||
+        (window.location.hostname !== 'localhost' &&
+          window.location.hostname !== '127.0.0.1' &&
+          isLoopback)
+      ) {
+        localStorage.setItem(API_URL_STORAGE_KEY, defaultUrl);
+        return defaultUrl;
+      }
+      return clean;
     }
   } catch {
     // ignore storage restrictions
   }
-  return DEFAULT_API_BASE_URL;
+  return defaultUrl;
 }
 
 export function setApiBaseUrl(url: string): string {
-  const clean = url.trim().replace(/\/+$/, '') || DEFAULT_API_BASE_URL;
+  const clean = url.trim().replace(/\/+$/, '') || getDefaultApiBaseUrl();
   try {
     localStorage.setItem(API_URL_STORAGE_KEY, clean);
   } catch {
