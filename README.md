@@ -47,9 +47,9 @@ The notebook’s descriptive statistics, conditional probability/Bayes, binomial
 
 ## Vercel Deployment
 
-The root [vercel.json](./vercel.json) declares separate `frontend` (Vite) and `app` (FastAPI) services. It sends `/api/*` and FastAPI documentation routes to the backend service; all other paths route through the frontend service root so direct refreshes on client-side routes return the SPA entrypoint. The frontend uses the same deployment origin for its API requests on Vercel, and uses `127.0.0.1:8000` for local integrated/development runs.
+The root [vercel.json](./vercel.json) declares separate `frontend` (Vite) and `app` (FastAPI) services. It sends `/api/*` and FastAPI documentation routes to the backend service; all other paths route through the frontend service root. [frontend/vercel.json](./frontend/vercel.json) provides Vite's SPA deep-link fallback when Vercel is configured with `frontend` as the project's Root Directory. The frontend uses the same deployment origin for its API requests on Vercel, and uses `127.0.0.1:8000` for local integrated/development runs.
 
-Connect the repository to Vercel using its multi-service project flow and keep the repository root as the configuration location. The included DataCo CSV is about 96 MB; confirm the Python function bundle remains within Vercel's current Python function size limit during the first deployment. Batch uploads may also be constrained by the platform's request-body limit.
+For the multi-service setup, connect the repository using Vercel's multi-service project flow and keep the repository root as the configuration location. If deploying only the Vite frontend as a regular Vercel project, set its Root Directory to `frontend` and configure the FastAPI backend as a separately hosted service; local `127.0.0.1:8000` is not reachable by the deployed website. The included DataCo CSV is about 96 MB; confirm the Python function bundle remains within Vercel's current Python function size limit during the first deployment. Batch uploads may also be constrained by the platform's request-body limit.
 
 ## Sample Test Files for Batch Upload
 
