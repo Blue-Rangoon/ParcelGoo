@@ -19,9 +19,11 @@ from pathlib import Path
 import joblib
 import pandas as pd
 from fastapi import UploadFile
+from fastapi.testclient import TestClient
 
 from app import (
     advice,
+    app,
     get_buffer_days,
     health,
     load_bundle,
@@ -218,6 +220,20 @@ class TestParcelGooAPIEndpoints(unittest.TestCase):
             places=6,
         )
         self.assertIn("weather", result["methodology"])
+
+    def test_13_refreshing_spa_routes_serves_frontend_entrypoint(self):
+        with TestClient(app) as client:
+            for path in ("/login", "/create-account", "/dashboard", "/team"):
+                with self.subTest(path=path):
+                    response = client.get(path)
+                    self.assertEqual(response.status_code, 200)
+                    self.assertIn("<div", response.text)
+
+    def test_14_missing_api_route_remains_a_json_404(self):
+        with TestClient(app) as client:
+            response = client.get("/api/unknown-route")
+        self.assertEqual(response.status_code, 404)
+        self.assertEqual(response.json(), {"detail": "Not Found"})
 
 
 if __name__ == "__main__":

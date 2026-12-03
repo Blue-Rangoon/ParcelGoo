@@ -39,13 +39,15 @@ python app.py
 
 Stop the integrated app with **Ctrl+C**. Re-run `python app.py` after frontend changes so the production build is refreshed. The dashboard reads aggregate statistics from the included `DataCoSupplyChainDataset.csv`; individual and batch predictions use the saved model in `models/`. The dashboard API default is `127.0.0.1:8000` to avoid Windows `localhost` resolving to IPv6 while the server is listening on IPv4. A previously saved default of `localhost:8000` is automatically updated.
 
+Directly refreshing a client-side route such as `/login`, `/create-account`, or `/dashboard` serves the SPA entrypoint; unknown `/api/*` endpoints still return API 404 responses.
+
 For frontend hot reload during development only, run the API with `python -m uvicorn app:app --reload --host 127.0.0.1 --port 8000` and the frontend separately with `npm --prefix frontend run dev`. The Vite development server normally runs at `http://localhost:5173`; FastAPI CORS allows this development origin.
 
 The notebook’s descriptive statistics, conditional probability/Bayes, binomial, and Poisson calculations are adapted to the dataset’s observed order labels. Its embedded sample includes synthetic weather and distance factors that are not columns in the DataCo CSV, so those factors are not presented as real dataset results.
 
 ## Vercel Deployment
 
-The root [vercel.json](./vercel.json) declares separate `frontend` (Vite) and `app` (FastAPI) services. It sends `/api/*` and FastAPI documentation routes to the backend service; normal page requests remain with the Vite frontend. The frontend uses the same deployment origin for its API requests on Vercel, and uses `127.0.0.1:8000` for local integrated/development runs.
+The root [vercel.json](./vercel.json) declares separate `frontend` (Vite) and `app` (FastAPI) services. It sends `/api/*` and FastAPI documentation routes to the backend service; all other paths route through the frontend service root so direct refreshes on client-side routes return the SPA entrypoint. The frontend uses the same deployment origin for its API requests on Vercel, and uses `127.0.0.1:8000` for local integrated/development runs.
 
 Connect the repository to Vercel using its multi-service project flow and keep the repository root as the configuration location. The included DataCo CSV is about 96 MB; confirm the Python function bundle remains within Vercel's current Python function size limit during the first deployment. Batch uploads may also be constrained by the platform's request-body limit.
 

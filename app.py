@@ -563,8 +563,30 @@ def index():
 
 if STATIC_DIR.exists():
     app.mount("/static", StaticFiles(directory=STATIC_DIR), name="static")
-if FRONTEND_DIST_DIR.exists():
-    app.mount("/", StaticFiles(directory=FRONTEND_DIST_DIR, html=True), name="frontend")
+
+
+@app.get("/{frontend_path:path}", include_in_schema=False)
+def frontend_route_fallback(frontend_path: str):
+    """Serve built assets directly and send client-side routes to the SPA entry point."""
+    if frontend_path == "api" or frontend_path.startswith(("api/", "docs", "redoc", "openapi.json")):
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    frontend_root = FRONTEND_DIST_DIR.resolve()
+    requested_file = (frontend_root / frontend_path).resolve()
+    try:
+        requested_file.relative_to(frontend_root)
+    except ValueError as exc:
+        raise HTTPException(status_code=404, detail="Not Found") from exc
+
+    if requested_file.is_file():
+        return FileResponse(requested_file)
+    if Path(frontend_path).suffix:
+        raise HTTPException(status_code=404, detail="Not Found")
+
+    index_path = frontend_root / "index.html"
+    if index_path.is_file():
+        return FileResponse(index_path)
+    raise HTTPException(status_code=404, detail="Frontend build not found. Run: npm --prefix frontend run build")
 
 
 if __name__ == "__main__":
