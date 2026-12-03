@@ -123,7 +123,7 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
             <button
               type="button"
               onClick={() => onNavigate('landing')}
-              className="pg-btn pg-btn-primary px-3.5 h-9"
+              className="pg-btn pg-btn-lime px-3.5 h-9"
             >
               <ArrowLeft size={15} aria-hidden="true" />
               Home

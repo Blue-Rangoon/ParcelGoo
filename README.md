@@ -202,3 +202,15 @@ You can attach and test any of these files directly via the **Batch upload** sec
         </a>
       </td>
     </t>
+
+## Built with ♥ and lots of Chai.
+
+<div align="center">
+
+*Built with passion by Student Development Team*
+
+![Typescript](https://img.shields.io/badge/Made%20with-Typescript-3776AB?style=for-the-badge&logo=typescript&logoColor=white)
+![Flask](https://img.shields.io/badge/Made%20with-Python-000000?style=for-the-badge&logo=python&logoColor=white)
+![Love](https://img.shields.io/badge/Made%20with-♥-FF6B6B?style=for-the-badge)
+
+*© 2026 ParcelGoo - E-Comm Analysis Dashboard. All rights reserved.*
