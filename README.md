@@ -1,4 +1,4 @@
-# ParcelGo
+# ParcelGoo
 
 Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on supply-chain datasets, with a seller dashboard for win–win customer ETAs.
 
