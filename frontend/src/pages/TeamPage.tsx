@@ -11,9 +11,9 @@ interface TeamMember {
   image: string;
   social: {
     linkedin: string;
+    github: string;
     gmail: string;
     instagram: string;
-    github: string;
   };
 }
 

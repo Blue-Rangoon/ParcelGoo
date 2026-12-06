@@ -10,6 +10,7 @@ import {
   Lock,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { SeasonalBackdrop } from '../components/SeasonalBackdrop';
 import { SocialIcons } from '../components/SocialIcons';
 import { ThemeToggle } from '../context/ThemeContext';
 import {
@@ -39,12 +40,13 @@ const AuthShell: React.FC<AuthShellProps> = ({
 }) => {
   return (
     <div
-      className="min-h-screen flex flex-col"
+      className="relative isolate min-h-screen flex flex-col"
       style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}
     >
+      <SeasonalBackdrop zIndex={0} />
       {/* Top minimal bar */}
       <header
-        className="pg-nav border-b"
+        className="pg-nav relative z-10 border-b"
         style={{ backgroundColor: 'var(--bg-surface)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="max-w-[1120px] mx-auto px-5 sm:px-8 h-[64px] flex items-center justify-between">
@@ -65,7 +67,7 @@ const AuthShell: React.FC<AuthShellProps> = ({
       </header>
 
       {/* Main layout */}
-      <main className="flex-1 flex items-start lg:items-center justify-center px-4 sm:px-8 py-8 sm:py-14">
+      <main className="relative z-10 flex-1 flex items-start lg:items-center justify-center px-4 sm:px-8 py-8 sm:py-14">
         <div className="w-full max-w-[920px] grid lg:grid-cols-12 rounded-[12px] overflow-hidden border pg-card-panel">
           {/* Form Column */}
           <div className="lg:col-span-7 min-w-0 p-6 sm:p-10" style={{ backgroundColor: 'var(--bg-surface)' }}>
@@ -140,7 +142,7 @@ const AuthShell: React.FC<AuthShellProps> = ({
 
       {/* Compact footer with quick links + social icons (theme-aware) */}
       <footer
-        className="border-t py-6"
+        className="relative z-10 border-t py-6"
         style={{ backgroundColor: 'var(--bg-canvas)', borderColor: 'var(--border-subtle)' }}
       >
         <div className="max-w-[1120px] mx-auto px-4 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">

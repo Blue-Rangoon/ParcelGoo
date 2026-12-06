@@ -56,12 +56,15 @@ function parseRouteFromLocation(): AppRoute {
     if (p === path) return r;
   }
 
-  const hash = normalizeSegment(window.location.hash.replace(/^#/, ''));
-  if (hash !== '/') {
-    for (const [p, r] of ROUTE_PATHS) {
-      if (p === hash) return r;
+  const rawHash = window.location.hash;
+  if (rawHash.startsWith('#/')) {
+    const hash = normalizeSegment(rawHash.slice(1));
+    if (hash !== '/') {
+      for (const [p, r] of ROUTE_PATHS) {
+        if (p === hash) return r;
+      }
+      return 'not-found';
     }
-    return 'not-found';
   }
 
   return path === '/' || path === '/index.html' ? 'landing' : 'not-found';
@@ -94,6 +97,8 @@ function ParcelGooApp() {
   // Sync on browser back/forward and legacy hash navigation
   useEffect(() => {
     const syncRoute = () => {
+      if (window.location.hash && !window.location.hash.startsWith('#/')) return;
+
       const next = parseRouteFromLocation();
       if (next === 'dashboard' && !getActiveSession()) {
         setRoute('login');

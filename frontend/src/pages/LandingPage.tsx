@@ -10,6 +10,7 @@ import {
   X,
 } from 'lucide-react';
 import { BrandLogo } from '../components/BrandLogo';
+import { SeasonalBackdrop } from '../components/SeasonalBackdrop';
 import { SocialIcons } from '../components/SocialIcons';
 import { ThemeToggle } from '../context/ThemeContext';
 import { ChartCanvas } from '../components/ChartCanvas';
@@ -193,7 +194,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
         : 'var(--risk-high-bar)';
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}>
+    <div className="relative isolate min-h-screen flex flex-col" style={{ backgroundColor: 'var(--bg-canvas)', color: 'var(--text-primary)' }}>
+      <SeasonalBackdrop />
       {/* Navigation */}
       <header
         className="pg-nav sticky top-0 z-40 border-b backdrop-blur-md"

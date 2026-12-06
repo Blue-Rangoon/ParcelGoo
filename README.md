@@ -1,4 +1,4 @@
-# ParcelGoo
+# ParcelGo
 
 Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on supply-chain datasets, with a seller dashboard for win–win customer ETAs.
 
@@ -164,7 +164,7 @@ You can attach and test any of these files directly via the **Batch upload** sec
  
   </table>
   
-  <br />
+  <t/>
 
   <!-- Row 2: 2 Members -->
   <table align="center">
@@ -203,7 +203,10 @@ You can attach and test any of these files directly via the **Batch upload** sec
           <img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white" alt="LinkedIn Profile" />
         </a>
       </td>
-    </t>
+    </tr>
+</table>
+
+
 
 ## Built with ♥ and lots of Chai.
 
@@ -216,3 +219,5 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ![Love](https://img.shields.io/badge/Made%20with-♥-FF6B6B?style=for-the-badge)
 
 *© 2026 ParcelGoo - E-Comm Analysis Dashboard. All rights reserved.*
+
+  
