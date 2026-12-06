@@ -147,6 +147,17 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
               <ul className="social" aria-label={`${member.name} social links`}>
                 <li>
                   <a
+                    href={member.social.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${member.name} on GitHub`}
+                    title="GitHub"
+                  >
+                    <GitHubIcon />
+                  </a>
+                </li>
+                <li>
+                  <a
                     href={member.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
@@ -159,17 +170,6 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
                 <li>
                   <a href={member.social.gmail} aria-label={`Email ${member.name}`} title="Email">
                     <BootstrapMailIcon />
-                  </a>
-                </li>
-                <li>
-                  <a
-                    href={member.social.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`${member.name} on GitHub`}
-                    title="GitHub"
-                  >
-                    <GitHubIcon />
                   </a>
                 </li>
                 <li>
