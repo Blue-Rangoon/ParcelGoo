@@ -221,6 +221,9 @@ export function TeamPage({ onNavigate, isSignedIn }: TeamPageProps) {
               <button type="button" className="pg-footer-link" onClick={() => onNavigate('team')}>
                 Team
               </button>
+              <button type="button" className="pg-footer-link" onClick={() => onNavigate('playground')}>
+                Playground
+              </button>
             </div>
 
             <div>

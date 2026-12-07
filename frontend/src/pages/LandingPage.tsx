@@ -16,7 +16,7 @@ import { ThemeToggle } from '../context/ThemeContext';
 import { ChartCanvas } from '../components/ChartCanvas';
 import { ILLUSTRATIVE_CALIBRATION } from '../services/api';
 
-export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard' | 'team' | 'not-found';
+export type AppRoute = 'landing' | 'login' | 'register' | 'dashboard' | 'team' | 'playground' | 'not-found';
 
 interface LandingPageProps {
   onNavigate: (route: AppRoute) => void;
@@ -224,6 +224,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
             >
               Team
             </button>
+            <button
+              type="button"
+              onClick={() => onNavigate('playground')}
+              className="pg-nav-link border-0 bg-transparent p-0 cursor-pointer"
+            >
+              Playground
+            </button>
           </nav>
 
           {/* Right action group: Theme toggle placed strictly before Login and Get Started */}
@@ -307,6 +314,17 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
                 style={{ color: 'var(--text-secondary)' }}
               >
                 Team
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  onNavigate('playground');
+                }}
+                className="py-2 rounded-md text-left border-0 bg-transparent cursor-pointer"
+                style={{ color: 'var(--text-secondary)' }}
+              >
+                Playground
               </button>
             </div>
             <div
@@ -1061,6 +1079,9 @@ export const LandingPage: React.FC<LandingPageProps> = ({ onNavigate, isSignedIn
               <a href="#statistics" className="pg-footer-link">Statistics</a>
               <button type="button" className="pg-footer-link" onClick={() => onNavigate('team')}>
                 Team
+              </button>
+              <button type="button" className="pg-footer-link" onClick={() => onNavigate('playground')}>
+                Playground
               </button>
             </div>
 

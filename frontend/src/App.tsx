@@ -5,6 +5,7 @@ import { CreateAccountPage, LoginPage } from './pages/AuthPages';
 import { DashboardPage } from './pages/DashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { TeamPage } from './pages/TeamPage';
+import { PlaygroundPage } from './pages/PlaygroundPage';
 import { getActiveSession, logoutUser, type AuthUser } from './services/auth';
 import SaberCursor from './SaberCursor';
 
@@ -14,6 +15,7 @@ const ROUTE_TO_PATH: Record<AppRoute, string> = {
   register: '/create-account',
   dashboard: '/dashboard',
   team: '/team',
+  playground: '/playground',
   'not-found': '/404',
 };
 
@@ -23,6 +25,7 @@ const ROUTE_TITLES: Record<AppRoute, string> = {
   register: 'Create Account — ParcelGoo',
   dashboard: 'Dashboard — ParcelGoo',
   team: 'Team — ParcelGoo',
+  playground: 'Playground — ParcelGoo',
   'not-found': '404 — Page Not Found',
 };
 
@@ -42,6 +45,7 @@ const ROUTE_PATHS: Array<[string, AppRoute]> = [
   ['/dashboard.html', 'dashboard'],
   ['/dashboard', 'dashboard'],
   ['/team', 'team'],
+  ['/playground', 'playground'],
 ];
 
 function normalizeSegment(raw: string): string {
@@ -157,6 +161,10 @@ function ParcelGooApp() {
 
   if (route === 'team') {
     return <TeamPage onNavigate={navigate} isSignedIn={Boolean(user)} />;
+  }
+
+  if (route === 'playground') {
+    return <PlaygroundPage onNavigate={navigate} />;
   }
 
   if (route === 'not-found') {
