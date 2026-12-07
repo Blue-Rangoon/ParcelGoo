@@ -14,6 +14,7 @@ import {
   WifiOff,
   X,
 } from 'lucide-react';
+import { Mascot } from 'page-mascot';
 import { BrandLogo } from '../components/BrandLogo';
 import { ThemeToggle } from '../context/ThemeContext';
 import type { AuthUser } from '../services/auth';
@@ -228,6 +229,15 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({ user, onLogout, on
           );
         })}
       </nav>
+
+      <div className="flex justify-center shrink-0 pb-2">
+        <Mascot
+          directions="/mascots/crt-directions.webp"
+          reactions="/mascots/crt-reactions.webp"
+          size={150}
+          label="CRT mascot"
+        />
+      </div>
 
       {/* Bottom Backend connection card + Logout */}
       <div className="p-3 border-t space-y-1.5" style={{ borderColor: 'var(--border-subtle)' }}>
