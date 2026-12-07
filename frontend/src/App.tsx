@@ -6,6 +6,7 @@ import { DashboardPage } from './pages/DashboardPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { TeamPage } from './pages/TeamPage';
 import { getActiveSession, logoutUser, type AuthUser } from './services/auth';
+import SaberCursor from './SaberCursor';
 
 const ROUTE_TO_PATH: Record<AppRoute, string> = {
   landing: '/',
@@ -168,6 +169,7 @@ function ParcelGooApp() {
 export function App() {
   return (
     <ThemeProvider>
+      <SaberCursor />
       <ParcelGooApp />
     </ThemeProvider>
   );
