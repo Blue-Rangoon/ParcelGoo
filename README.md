@@ -1,6 +1,32 @@
-# ParcelGo
+<div align="center">
+  <img src="./frontend/public/favicon.svg" alt="ParcelGoo logo" width="128" height="128" />
+  <p><strong>ParcelGoo</strong><br />Probabilistic delivery-risk analytics that help e-commerce sellers set clearer, more reliable customer expectations.</p>
+  <p><a href="https://ParcelGooo.vercel.app/">Live Demo</a> · <a href="#screenshots">Screenshots</a> · <a href="#setup--execution-windows-powershell">Setup</a></p>
+</div>
 
-Probabilistic prediction of e-commerce delivery delays — leak-free AI/ML on supply-chain datasets, with a seller dashboard for win–win customer ETAs.
+## Screenshots
+
+<p align="center">
+  <strong>1. Landing</strong><br />
+  <img src="./screenshots/landing.png" alt="ParcelGoo landing page" width="900" />
+</p>
+
+<p align="center">
+  <strong>2. Sign Up</strong><br />
+  <img src="./screenshots/signup.png" alt="ParcelGoo sign-up page" width="900" />
+</p>
+
+<p align="center">
+  <strong>3. Login</strong><br />
+  <img src="./screenshots/login.png" alt="ParcelGoo login page" width="900" />
+</p>
+
+<p align="center">
+  <strong>4. Dashboard 1 — Overview</strong><br />
+  <img src="./screenshots/dashboard1.png" alt="ParcelGoo dashboard overview" width="900" />
+</p>
+
+<!-- Add dashboard2.png through dashboard5.png, bot.png, and team.png here when available, in that order. -->
 
 ## Key Features & AI / Statistical Foundations
 
@@ -65,11 +91,17 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ```bash
 ├── frontend
 │   ├── public
-│   │   └── favicon.png
+│   │   ├── mascots
+│   │   │   ├── crt-directions.webp
+│   │   │   └── crt-reactions.webp
+│   │   ├── 404-ghost.png
+│   │   ├── favicon.png
+│   │   └── favicon.svg
 │   ├── src
 │   │   ├── components
 │   │   │   ├── BrandLogo.tsx
 │   │   │   ├── ChartCanvas.tsx
+│   │   │   ├── SeasonalBackdrop.tsx
 │   │   │   └── SocialIcons.tsx
 │   │   ├── context
 │   │   │   └── ThemeContext.tsx
@@ -82,19 +114,27 @@ You can attach and test any of these files directly via the **Batch upload** sec
 │   │   │   │   └── PredictionSection.tsx
 │   │   │   ├── AuthPages.tsx
 │   │   │   ├── DashboardPage.tsx
-│   │   │   └── LandingPage.tsx
+│   │   │   ├── LandingPage.tsx
+│   │   │   ├── NotFoundPage.css
+│   │   │   ├── NotFoundPage.tsx
+│   │   │   ├── PlaygroundPage.css
+│   │   │   ├── PlaygroundPage.tsx
+│   │   │   ├── TeamPage.css
+│   │   │   └── TeamPage.tsx
 │   │   ├── services
 │   │   │   ├── api.ts
 │   │   │   └── auth.ts
 │   │   ├── utils
 │   │   │   └── cn.ts
 │   │   ├── App.tsx
+│   │   ├── SaberCursor.tsx
 │   │   ├── index.css
 │   │   └── main.tsx
 │   ├── index.html
 │   ├── package-lock.json
 │   ├── package.json
 │   ├── tsconfig.json
+│   ├── vercel.json
 │   └── vite.config.ts
 ├── models
 │   ├── delay_model.joblib
@@ -107,12 +147,14 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ├── DataCoSupplyChainDataset.csv
 ├── DescriptionDataCoSupplyChain.csv
 ├── LICENSE
+├── ParcelGoo collab file.ipynb
 ├── README.md
 ├── app.py
 ├── requirements.txt
-├── test_ParcelGoo.py
+├── test_parcelgo.py
 ├── tokenized_access_logs.csv
-└── train_model.py
+├── train_model.py
+└── vercel.json
 ```
 
 > View Frontend: https://ParcelGooo.vercel.app/

@@ -404,7 +404,7 @@ export const BatchSection: React.FC<BatchSectionProps> = ({ apiBaseUrl, onOpenAp
                 ) : (
                   <>
                     <Upload size={14} />
-                    Analyze Batch via FastAPI
+                    Analyze Batch
                   </>
                 )}
               </button>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect x="27" y="2" width="10" height="7" rx="2.5" fill="#1565D8"/>
+  <path d="M32 9v5M48 17l3-3" fill="none" stroke="#1565D8" stroke-linecap="round" stroke-width="3.5"/>
+  <circle cx="32" cy="36" r="27" fill="#1565D8"/>
+  <circle cx="32" cy="36" r="21" fill="#F8FAFC"/>
+  <path d="M32 22v13l9 5" fill="none" stroke="#1565D8" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.5"/>
+  <text x="32" y="53" text-anchor="middle" fill="#C4F013" stroke="#0F172A" stroke-linejoin="round" stroke-width="2.5" paint-order="stroke" font-family="Arial Black, Arial, sans-serif" font-size="21" font-weight="900" font-style="italic">GOO!</text>
+</svg>

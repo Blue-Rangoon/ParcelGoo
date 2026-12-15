@@ -556,7 +556,7 @@ export const PredictionSection: React.FC<PredictionSectionProps> = ({
               ) : (
                 <>
                   <Send size={14} />
-                  Predict via FastAPI
+                  Predict
                 </>
               )}
             </button>

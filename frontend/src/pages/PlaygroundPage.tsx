@@ -578,7 +578,7 @@ export function PlaygroundPage({ onNavigate }: PlaygroundPageProps) {
 
       <main className="playground-main">
         <section className="playground-intro" aria-labelledby="playground-title">
-          <p className="playground-eyebrow">INTERACTIVE SANDBOX</p>
+          <p className="playground-eyebrow">// INTERACTIVE SANDBOX</p>
           <h1 id="playground-title">Playground</h1>
           <p>Move the blocks around. They bump, stack, and settle with realistic physics.</p>
         </section>
