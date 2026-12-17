@@ -1,30 +1,73 @@
 <div align="center">
   <img src="./frontend/public/favicon.svg" alt="ParcelGoo logo" width="128" height="128" />
   <p><strong>ParcelGoo</strong><br />Probabilistic delivery-risk analytics that help e-commerce sellers set clearer, more reliable customer expectations.</p>
-  <p><a href="https://ParcelGooo.vercel.app/">Live Demo</a> · <a href="#screenshots">Screenshots</a> · <a href="#setup--execution-windows-powershell">Setup</a></p>
+  <p><a href="https://parcelgoo.vercel.app/">Live Demo</a> · <a href="#screenshots">Screenshots</a> · <a href="#setup--execution-windows-powershell">Setup</a></p>
 </div>
 
-## Screenshots
+# Intro
+ParcelGoo helps e-commerce sellers understand delivery-delay risk using historical shipping data and pre-shipment order details. [Open the live demo](https://parcelgoo.vercel.app/).
 
-<p align="center">
-  <strong>1. Landing</strong><br />
-  <img src="./screenshots/landing.png" alt="ParcelGoo landing page" width="900" />
-</p>
+## The Problem
 
-<p align="center">
-  <strong>2. Sign Up</strong><br />
-  <img src="./screenshots/signup.png" alt="ParcelGoo sign-up page" width="900" />
-</p>
+Delivery estimates based on a single average can hide meaningful differences between shipping modes, destinations, and order attributes. Late shipments can hurt customer trust and create extra work for sellers, while overly cautious estimates can make a store less competitive.
 
-<p align="center">
-  <strong>3. Login</strong><br />
-  <img src="./screenshots/login.png" alt="ParcelGoo login page" width="900" />
-</p>
+## What ParcelGoo Does
 
-<p align="center">
-  <strong>4. Dashboard 1 — Overview</strong><br />
-  <img src="./screenshots/dashboard1.png" alt="ParcelGoo dashboard overview" width="900" />
-</p>
+ParcelGoo analyzes order details before dispatch and estimates the probability of late delivery. The dashboard turns those estimates and historical outcomes into practical views for sellers:
+
+- Review historical order volume, late-delivery rates, and shipping-mode patterns.
+- Enter an individual order to see its estimated late-delivery risk and the factors used in the prediction.
+- Explore seller insights across shipping modes, regions, categories, and time.
+- Upload CSV, Excel (`.xlsx`), or XML files for batch scoring.
+- Review model-performance metrics, including Brier score and ROC-AUC.
+
+The model excludes post-dispatch outcomes such as `Days for shipping (real)` and `Delivery Status` from prediction inputs to avoid data leakage. Its probabilities are model estimates, not delivery guarantees, and are not post-hoc calibrated.
+
+# A look into it
+
+The landing page introduces the delivery-risk workflow and links into the seller workspace.
+
+![ParcelGoo landing page](./screenshots/landing.png)
+
+### Seller login
+
+The sign-in screen for returning sellers.
+
+![ParcelGoo seller login](./screenshots/login.png)
+
+### Dashboard
+
+#### Overview
+
+Historical order totals, late and on-time rates, and shipping-mode comparisons.
+
+![Dashboard overview](./screenshots/dash1.png)
+
+#### Individual prediction
+
+Enter pre-shipment details and review the estimated late-delivery probability.
+
+![Individual delivery-risk prediction](./screenshots/dash2.png)
+
+#### Seller insights
+
+Explore historical patterns by order month, shipping mode, and outcome.
+
+![Seller insights dashboard](./screenshots/dash3.png)
+
+#### Batch analysis
+
+Upload a CSV, Excel, or XML order file and review the expected input schema.
+
+![Batch analysis dashboard](./screenshots/dash4.png)
+
+### Crew on the deck
+
+Meet the team behind ParcelGoo.
+
+![ParcelGoo team](./screenshots/team.png)
+
+---
 
 <!-- Add dashboard2.png through dashboard5.png, bot.png, and team.png here when available, in that order. -->
 
@@ -157,7 +200,7 @@ You can attach and test any of these files directly via the **Batch upload** sec
 └── vercel.json
 ```
 
-> View Frontend: https://ParcelGooo.vercel.app/
+> View Frontend: https://parcelgoo.vercel.app/
 
 ---
 

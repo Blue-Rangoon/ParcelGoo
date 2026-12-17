@@ -79,7 +79,7 @@ export const ModelPerformanceSection: React.FC<ModelPerformanceSectionProps> = (
   const metricTiles = [
     {
       label: 'Model Algorithm',
-      value: metrics?.model_name ?? 'HistGradientBoosting',
+      value: metrics?.model_name ?? 'HistGradBoosting',
       sub: metrics?.calibration_method
         ? `Calibration: ${metrics.calibration_method}`
         : 'HistGradientBoosting; not post-hoc calibrated',
