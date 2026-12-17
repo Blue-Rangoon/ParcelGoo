@@ -1,11 +1,34 @@
 <div align="center">
-  <img src="./frontend/public/favicon.svg" alt="ParcelGoo logo" width="128" height="128" />
-  <p><strong>ParcelGoo</strong><br />Probabilistic delivery-risk analytics that help e-commerce sellers set clearer, more reliable customer expectations.</p>
-  <p><a href="https://parcelgoo.vercel.app/">Live Demo</a> · <a href="#screenshots">Screenshots</a> · <a href="#setup--execution-windows-powershell">Setup</a></p>
+
+# ParcelGoo - Analysis & Prediction Portal
+
+<p align="center">
+  <img src="https://readme-typing-svg.herokuapp.com/?lines=ParcelGoo+Analysis+%26+Prediction+Portal;Predictive+Analytics+Platform;Data-Driven+Insights;ML-Powered+Forecasting&center=true&width=520&height=45" alt="ParcelGoo typing banner">
+</p>
+
+*Machine Learning-Powered Predictive Analysis Platform*
+
+[![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/docs/handbook/jsx.html)
+[![Python](https://img.shields.io/badge/Python-3.11+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![Flask](https://img.shields.io/badge/Flask-Framework-000000?style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Vercel](https://img.shields.io/badge/Vercel-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+
+[![Last Commit](https://img.shields.io/github/last-commit/Blue-Rangoon/ParcelGoo?style=for-the-badge&color=f39c12)](https://github.com/Blue-Rangoon/ParcelGoo/commits/main)
+[![Stars](https://img.shields.io/github/stars/Blue-Rangoon/ParcelGoo?style=for-the-badge&color=9b59b6)](https://github.com/Blue-Rangoon/ParcelGoo/stargazers)
+[![Contributors](https://img.shields.io/badge/Contributors-Blue--Rangoon%2FParcelGoo-1abc9c?style=for-the-badge)](https://github.com/Blue-Rangoon/ParcelGoo/graphs/contributors)
+[![Issues](https://img.shields.io/github/issues/Blue-Rangoon/ParcelGoo?style=for-the-badge&logo=github&color=red)](https://github.com/Blue-Rangoon/ParcelGoo/issues)
+[![License](https://img.shields.io/badge/License-AGPLv3.0-green?style=for-the-badge)](LICENSE)
+[![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](https://github.com/Blue-Rangoon/ParcelGoo)
+
 </div>
 
+---
+
 # Intro
-ParcelGoo helps e-commerce sellers understand delivery-delay risk using historical shipping data and pre-shipment order details. [Open the live demo](https://parcelgoo.vercel.app/).
+ParcelGoo helps e-commerce sellers understand delivery-delay risk using historical shipping data and pre-shipment order details. 
+
+> 💡 **Live Demo:** [ParcelGoo - Analysis & Prediction Portal](https://parcelgoo.vercel.app/) *(Live Website)*
+
 
 ## The Problem
 
@@ -199,9 +222,6 @@ You can attach and test any of these files directly via the **Batch upload** sec
 ├── train_model.py
 └── vercel.json
 ```
-
-> View Frontend: https://parcelgoo.vercel.app/
-
 ---
 
 ## 👥 Team
