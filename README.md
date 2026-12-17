@@ -15,7 +15,7 @@
 
 [![Last Commit](https://img.shields.io/github/last-commit/Blue-Rangoon/ParcelGoo?style=for-the-badge&color=f39c12)](https://github.com/Blue-Rangoon/ParcelGoo/commits/main)
 [![Stars](https://img.shields.io/github/stars/Blue-Rangoon/ParcelGoo?style=for-the-badge&color=9b59b6)](https://github.com/Blue-Rangoon/ParcelGoo/stargazers)
-[![Contributors](https://img.shields.io/badge/Contributors-Blue--Rangoon%2FParcelGoo-1abc9c?style=for-the-badge)](https://github.com/Blue-Rangoon/ParcelGoo/graphs/contributors)
+[![Contributors](https://img.shields.io/github/contributors/Blue-Rangoon/ParcelGoo?style=for-the-badge&color=1abc9c)](https://github.com/Blue-Rangoon/ParcelGoo/graphs/contributors)
 [![Issues](https://img.shields.io/github/issues/Blue-Rangoon/ParcelGoo?style=for-the-badge&logo=github&color=red)](https://github.com/Blue-Rangoon/ParcelGoo/issues)
 [![License](https://img.shields.io/badge/License-AGPLv3.0-green?style=for-the-badge)](LICENSE)
 [![Status](https://img.shields.io/badge/Status-Active-success?style=for-the-badge)](https://github.com/Blue-Rangoon/ParcelGoo)
